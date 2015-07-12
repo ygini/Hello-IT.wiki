@@ -1,0 +1,88 @@
+# Distribution
+
+Preferences can be located in any standard location for OS X. They can be distributed by any method. The recommended ones are MDM or MCX in "always" mode for security reasons. Chef or Puppet with regular compliance check are OK too.
+
+# Content
+
+Here is a sample preference:
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>content</key>
+    <array>
+        <dict>
+            <key>functionIdentifier</key>
+            <string>public.title</string>
+            <key>settings</key>
+            <dict>
+                <key>title</key>
+                <string>Hello IT default content</string>
+            </dict>
+        </dict>
+        <dict>
+            <key>functionIdentifier</key>
+            <string>public.submenu</string>
+            <key>settings</key>
+            <dict>
+                <key>content</key>
+                <array>
+                    <dict>
+                        <key>functionIdentifier</key>
+                        <string>public.test.http</string>
+                        <key>settings</key>
+                        <dict>
+                            <key>URL</key>
+                            <string>http://captive.apple.com</string>
+                            <key>mode</key>
+                            <string>md5</string>
+                            <key>originalString</key>
+                            <string>73a78ff5bd7e5e88aa445826d4d6eecb</string>
+                            <key>repeat</key>
+                            <integer>60</integer>
+                            <key>title</key>
+                            <string>Internet</string>
+                        </dict>
+                    </dict>
+                </array>
+                <key>title</key>
+                <string>Services state</string>
+            </dict>
+        </dict>
+        <dict>
+            <key>functionIdentifier</key>
+            <string>public.separator</string>
+        </dict>
+        <dict>
+            <key>functionIdentifier</key>
+            <string>public.open.resource</string>
+            <key>settings</key>
+            <dict>
+                <key>URL</key>
+                <string>https://www.apple.com</string>
+                <key>title</key>
+                <string>Apple</string>
+            </dict>
+        </dict>
+        <dict>
+            <key>functionIdentifier</key>
+            <string>public.separator</string>
+        </dict>
+        <dict>
+            <key>functionIdentifier</key>
+            <string>public.quit</string>
+        </dict>
+    </array>
+    <key>title</key>
+    <string>Hello IT</string>
+</dict>
+</plist>
+```
+
+This preference file will be interpreted by the plugin handling the public.submenu function. By default this function is handled by [[SubMenu|SubMenu]].
+
+The title in the root dictionary will be the title of the status item, and in the content array, you find the definition of each item, in the display order (from top to bottom), with associated settings for selected function.
+
+For more details about the loading process, read the [[SubMenu|SubMenu]] documentation.
