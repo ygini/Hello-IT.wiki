@@ -2,7 +2,7 @@
 
 * [[Introduction|Home]]
 * [[Preferences|Preferences]]
-* [[Default functions|Functions]]
+* [[Functions|Functions]]
 * Default PlugIns
  * [[OpenResource|OpenResource]]
  * [[Quit|Quit]]
