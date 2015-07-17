@@ -1,0 +1,51 @@
+# Introduction
+
+This function allow you to use a script as main implementation. The script will be able to update the menu item title and the state. It will also be able to disable the menu item.
+
+# Main implementation
+
+The main implementation of this function is made in the ScriptedItem plugin in the main project.
+
+When the plugin call the script set in settings, it call it with two arguments.
+
+The first one is the command, it allow complex plugins to know the execution context. Supported values are:
+* "run", when the user clic on the item ;
+* "periodic-run", when a repeat settings is used (each periodic call is called that way, you don't have to manage your own cron system) ;
+* "title" during the application launch to set the title of the menu item.
+
+The second argument will be a plist of settings set by the sys admin, encoded in base64.
+
+During the execution, the script must use the stdout to talk with the Hello IT application. This is required to update item state.
+
+To update item's settings, the script must write specific line starting by "hitp-<a value>:" on stdout.
+
+Supported values are:
+* hitp-title to update the item title ;
+* hitp-state to update the item state, supported values are:
+ * green ;
+ * orange ;
+ * red ;
+ * none ;
+* hitp-enabled to disable or enable the menu item, supported values are:
+ * YES ;
+ * NO.
+
+During one run, the script can update all necessary values any number of time.
+
+
+A script output example could be:
+```
+hitp-enabled: NO
+hitp-title: Operation in progress...
+Some random output by other command who will be ignored
+hitp-state: green
+hitp-title: Regular title
+hitp-enabled: YES
+```
+# Settings
+
+The settings must be organized in a dictionary who must contain:
+* "path" a string representing the script location ;
+And may contain:
+* "repeat" an integer representing the number of seconds between each tries, 0 mean no repeat mode, the default is 0 ;
+* "args" a dictionary of arguments to pass to the script, it will be encoded in plist then in base64 to be used as the second argument during the script execution.
