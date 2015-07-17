@@ -1,8 +1,8 @@
 # Introduction
-Hello IT is a fully configurable status item made for IT. It allow system administrators and help desk to provide a simple and accessible application aim to be a front end for first aid.
+Hello IT is a fully configurable menu bar item made for IT departments. It allows system administrators and help desk staff to provide a simple and accessible application which serves to be the first port of call for users who require support.
 
-The application is built by plugins loaded via configuration files. The administrators create and push a global preference for _com.github.ygini.Hello-IT_ domain (via file deployement, MCX, MDM…) and setup the Hello IT app to be launch at login time (LaunchAgent for example).
+The application is built by plugins loaded via configuration files. Administrators can create and push a global preference for com.github.ygini.Hello-IT_ domain (via file deployment, MCX, MDM…) and setup the Hello IT app to be launched at login time (for example, via a LaunchAgent).
 
-When the application starts, it add a custom menu in the status bar, without any icon in the Dock. The contents of the menu is built at launch from content from the preference file.
+When the application starts, it adds a custom menu bar item, with no Dock icon. The menu is populated at launch from contents within the preference file.
 
-In this wiki you will find all details needed to build your preference file, and to understand how existing plugins work and how to build your own.
+In this wiki you will find all the details needed to build your preference file, information on how existing plugins work and instructions on how to build your own.
