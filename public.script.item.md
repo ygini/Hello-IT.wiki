@@ -29,7 +29,8 @@ Supported values are:
  * none ;
 * hitp-enabled to disable or enable the menu item, supported values are:
  * YES ;
- * NO.
+ * NO ;
+* hitp-tooltip to update the item tool tip.
 
 During one run, the script can update all necessary values any number of time.
 
@@ -42,6 +43,7 @@ Some random output by other command who will be ignored
 hitp-state: ok
 hitp-title: Regular title
 hitp-enabled: YES
+hitp-tooltip: Hello World
 ```
 # Settings
 
