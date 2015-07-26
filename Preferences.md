@@ -2,6 +2,16 @@
 
 Preferences can be located in any standard location for OS X. They can be distributed by any method. The recommended ones are MDM or MCX in "always" mode for security reasons. Chef or Puppet with regular compliance check are OK too.
 
+# Title and icon preferences
+
+Regarding the display style in the menu bar, you've two options: text or image.
+
+The application will use _com.github.ygini.Hello-IT_ preferences and look for title and icon keys.
+
+If the application is able to load an image from the icon value, it will be used, otherwise it fallback on the title content. So always keep a string value for title key.
+
+For icon key, you must specify a image path on the local system. The special value _default_ is used to display the default Hello IT icon.
+
 # Content
 
 Here is a sample preference:
