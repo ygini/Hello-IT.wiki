@@ -25,7 +25,7 @@ Supported values are:
  * ok ;
  * warning ;
  * error ;
- * unavailabe ;
+ * unavailable ;
  * none ;
 * hitp-enabled to disable or enable the menu item, supported values are:
  * YES ;
