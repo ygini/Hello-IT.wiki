@@ -22,9 +22,10 @@ To update item's settings, the script must write specific line starting by "hitp
 Supported values are:
 * hitp-title to update the item title ;
 * hitp-state to update the item state, supported values are:
- * green ;
- * orange ;
- * red ;
+ * ok ;
+ * warning ;
+ * error ;
+ * unavailabe ;
  * none ;
 * hitp-enabled to disable or enable the menu item, supported values are:
  * YES ;
@@ -38,7 +39,7 @@ A script output example could be:
 hitp-enabled: NO
 hitp-title: Operation in progress...
 Some random output by other command who will be ignored
-hitp-state: green
+hitp-state: ok
 hitp-title: Regular title
 hitp-enabled: YES
 ```
