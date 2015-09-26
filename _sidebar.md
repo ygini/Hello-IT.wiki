@@ -1,6 +1,7 @@
 ###Table of Contents
 
 * [[Introduction|Home]]
+* [[Launching App]]
 * [[Preferences|Preferences]]
 * [[Functions|Functions]]
 * Public functions
