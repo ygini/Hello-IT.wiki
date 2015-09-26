@@ -29,3 +29,7 @@ If you want users to be able to quit Hello IT, feel free to remove the two lines
 ```
 
 Otherwise, the app will re-launch for users.
+
+## Note
+
+The LaunchAgent above assumes Hello IT is installed in `/Applications`
