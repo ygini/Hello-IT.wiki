@@ -1,6 +1,6 @@
 # Introduction
 
-This function is used to allow the user to quit the Hello IT application. You may not want it.
+This function is used to allow the user to quit the Hello IT application. You may not want to provide this to users. *Note: See [[Launching App]] for details on how to not have the app re-launch if you provide a quit item.* 
 
 # Main implementation
 
