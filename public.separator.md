@@ -1,6 +1,6 @@
 # Introduction
 
-This function add a separator inside the menu. 100% useless except for UI things.
+This function add a separator inside the menu.
 
 # Main implementation
 
@@ -8,8 +8,6 @@ The main implementation of this function is made in the Separator plugin in the 
 
 # Settings
 
-No settings for this function…
+No settings for this function.
 
 # Notes
-
-Do you except something here?
