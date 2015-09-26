@@ -1,6 +1,6 @@
 # Distribution
 
-Preferences can be located in any standard location for OS X. They can be distributed by any method. The recommended ones are MDM or MCX in "always" mode for security reasons. Chef or Puppet with regular compliance check are OK too.
+Preferences can be located in any standard location for OS X (for instance `/Library/Preferences/com.github.ygini.Hello-IT.plist` or `~/Library/Preferences/com.github.ygini.Hello-IT.plist`). They can be distributed by any method, though MDM or MCX in "always" mode is recommended for security reasons. Chef or Puppet with regular compliance checks are OK too.
 
 # Title and icon preferences
 
@@ -14,7 +14,7 @@ For icon key, you must specify a image path on the local system. The special val
 
 # Content
 
-Here is a sample preference:
+Here is a sample preference file:
 
 ```
 <?xml version="1.0" encoding="UTF-8"?>
@@ -91,8 +91,8 @@ Here is a sample preference:
 </plist>
 ```
 
-This preference file will be interpreted by the plugin handling the public.submenu function. By default this function is handled by [[public.submenu|public.submenu]].
+This preference file will be interpreted by the plugin handling the public.submenu function. By default this function is handled by [[public.submenu]].
 
 The title in the root dictionary will be the title of the status item, and in the content array, you find the definition of each item, in the display order (from top to bottom), with associated settings for selected function.
 
-For more details about the loading process, read the [[public.submenu|public.submenu]] documentation.
+For more details about the loading process, read the [[public.submenu]] documentation.
