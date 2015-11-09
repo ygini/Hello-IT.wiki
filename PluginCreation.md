@@ -74,7 +74,7 @@ Don't forget to update your applications settings according to your needs to use
 
 ## Network related plugin
 
-If your plugin check something related to the network, you may want to make a difference between a service unavailable and a computer without any network connection.
+If your plugin check something related to the network, you may want to make a difference between a test failure and a computer without any network connection.
 
 To handle that, the HITDevKit framework offer a global network state management. To use this system you must implement two methods. One to indicate that your plugin need general network informations and an other to actually get network updates.
 
