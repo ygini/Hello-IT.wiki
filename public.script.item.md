@@ -51,4 +51,5 @@ The settings must be organized in a dictionary who must contain:
 * "path" a string representing the script location ;
 And may contain:
 * "repeat" an integer representing the number of seconds between each tries, 0 mean no repeat mode, the default is 0 ;
-* "args" a dictionary of arguments to pass to the script, it will be encoded in plist then in base64 to be used as the second argument during the script execution.
+* "args" a dictionary of arguments to pass to the script, it will be encoded in plist then in base64 to be used as the second argument during the script execution ;
+* "network" a boolean value to use the global network state feature (see plugin creation documentation), the network state update will be sent to the script as a third argument when this settings is set to YES.
