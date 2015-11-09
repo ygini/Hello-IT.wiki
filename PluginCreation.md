@@ -71,3 +71,24 @@ To allow you to run and debug your plugins, you need to edit your building schem
 Now you can build your plugins, set some breakpoints and run the app with your plugins inside.
 
 Don't forget to update your applications settings according to your needs to use your new plugins.
+
+## Network related plugin
+
+If your plugin check something related to the network, you may want to make a difference between a service unavailable and a computer without any network connection.
+
+To handle that, the HITDevKit framework offer a global network state management. To use this system you must implement two methods. One to indicate that your plugin need general network informations and an other to actually get network updates.
+
+```
+- (BOOL)isNetworkRelated {
+    return YES;
+}
+
+- (void)generalNetworkStateUpdate:(BOOL)state {
+    // Do anything you want with the network state.
+    // YES means local network connectivity
+}
+```
+
+You might want to set your status indicator to HITPluginTestStateUnavailable when the network state update say NO.
+
+A complete example can be found in HITPTestHTTP source code.
