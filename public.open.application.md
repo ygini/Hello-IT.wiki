@@ -8,11 +8,18 @@ The main implementation of this function is made in the OpenApplication plugins 
 
 # Settings
 
-The settings must be organized in a dictionary who must contain two keys:
+To specify the app to open, twi scenarios are available, an app name and an optional file path to open with OR an app path with custom args.
+
+## Common settings
 * "title" a string used to define the text displayed by the item in the menu ;
+
+## App name and file
 * "app" a string, the name of the Application on disk without .app (TextEdit for example) ;
-And may contain one other:
 * "file" an optional string representing the full path of an file that you want to open with the application (~ supported).
+
+## App path and args
+* "appURL" a string representing the absolute path for the target application
+* "args" an array of strings representing the arguments
 
 # Notes
 
