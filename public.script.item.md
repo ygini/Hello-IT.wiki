@@ -9,8 +9,8 @@ The main implementation of this function is made in the ScriptedItem plugin in t
 When the plugin call the script set in settings, it call it with two arguments.
 
 The first one is the command, it allow complex plugins to know the execution context. Supported values are:
-* "run", when the user clic on the item ;
-* "periodic-run", when a repeat settings is used (each periodic call is called that way, you don't have to manage your own cron system) ;
+* "run", when the user clicks on the item
+* "periodic-run", when a repeat settings is used (each periodic call is called that way, you don't have to manage your own cron system)
 * "title" during the application launch to set the title of the menu item.
 
 The second argument will be a plist of settings set by the sys admin, encoded in base64.
