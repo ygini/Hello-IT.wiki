@@ -51,5 +51,34 @@ The settings must be organized in a dictionary who must contain:
 * "path" a string representing the script location ;
 And may contain:
 * "repeat" an integer representing the number of seconds between each tries, 0 mean no repeat mode, the default is 0 ;
-* "args" a dictionary of arguments to pass to the script, it will be encoded in plist then in base64 to be used as the second argument during the script execution ;
+* "options" an array of string given to the script as it is ;
+* "args" a dictionary of arguments to pass to the script as a base64 encoded XML plist ;
 * "network" a boolean value to use the global network state feature (see plugin creation documentation), the network state update will be sent to the script as a third argument when this settings is set to YES.
+
+In the end, your script will be run like that:
+
+```
+options: -a 1 -v -S test
+/path/to/your/script run -a 1 -v -S test
+
+args: <plist>
+/path/to/your/script run base64_data
+
+options: -a 1 -v -S test
+args: <plist>
+network: 1
+/path/to/your/script run -a 1 -v -S test base64_data
+
+options: -a 1 -v -S test
+network: 1
+/path/to/your/script run -a 1 -v -S test 0_or_1
+
+args: <plist>
+network: 1
+/path/to/your/script run base64_data 0_or_1
+
+options: -a 1 -v -S test
+args: <plist>
+network: 1
+/path/to/your/script run -a 1 -v -S test base64_data 0_or_1
+```
