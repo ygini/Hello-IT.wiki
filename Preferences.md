@@ -2,6 +2,12 @@
 
 Preferences can be located in any standard location for OS X (for instance `/Library/Preferences/com.github.ygini.Hello-IT.plist` or `~/Library/Preferences/com.github.ygini.Hello-IT.plist`). They can be distributed by any method, though MDM or MCX in "always" mode is recommended for security reasons. Chef or Puppet with regular compliance checks are OK too.
 
+If you deploy configuration via a simple plist file, don't forget to update the pref cache with the following command:
+
+```
+killall cfprefsd
+```
+
 # Title and icon preferences
 
 Regarding the display style in the menu bar, you've two options: text or image.
