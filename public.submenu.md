@@ -20,6 +20,48 @@ Those dictionaries must contains the following keys:
 and may contains those:
 * "settings" a dictionary of options to pass to the function, read the function doc to know more about this.
 
+# State
+
+If submenu items display a status via a testState property (like built-in test functions) the menu will automatically resume it in its own state.
+
+You can avoid this behavior by setting the skipForGlobalState key to no in sub item settings dictionary. For example, the Internet state wont be taken as a watched state:
+
+```
+...
+        <dict>
+            <key>functionIdentifier</key>
+            <string>public.submenu</string>
+            <key>settings</key>
+            <dict>
+                <key>content</key>
+                <array>
+                    <dict>
+                        <key>functionIdentifier</key>
+                        <string>public.test.http</string>
+                        <key>settings</key>
+                        <dict>
+                            <key>URL</key>
+                            <string>http://captive.apple.com</string>
+                            <key>mode</key>
+                            <string>md5</string>
+                            <key>originalString</key>
+                            <string>73a78ff5bd7e5e88aa445826d4d6eecb</string>
+                            <key>repeat</key>
+                            <integer>60</integer>
+                            <key>title</key>
+                            <string>Internet</string>
+                            <key> skipForGlobalState </key>
+                            </true>
+                        </dict>
+                    </dict>
+                </array>
+                <key>title</key>
+                <string>Services state</string>
+            </dict>
+        </dict>
+...
+```
+
 # Notes
 
 This function is used by the main program to create the main menu item. So be careful if you replace it by your own implementation.
