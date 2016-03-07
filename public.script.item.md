@@ -30,6 +30,9 @@ Supported values are:
 * hitp-enabled to disable or enable the menu item, supported values are:
  * YES ;
  * NO ;
+* hitp-hidden to hide or not the menu item, supported values are:
+ * YES ;
+ * NO ;
 * hitp-tooltip to update the item tool tip.
 
 During one run, the script can update all necessary values any number of time.
