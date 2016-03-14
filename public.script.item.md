@@ -33,7 +33,15 @@ Supported values are:
 * hitp-hidden to hide or not the menu item, supported values are:
  * YES ;
  * NO ;
-* hitp-tooltip to update the item tool tip.
+* hitp-tooltip to update the item tool tip ;
+* hitp-log-emerg to log an emergency message ;
+* hitp-log-alert to log an alert message ;
+* hitp-log-crit to log a critical message ;
+* hitp-log-err to log an error message ;
+* hitp-log-warning to log a warning message ;
+* hitp-log-notice to log a notice message ;
+* hitp-log-info to log an info message ;
+* hitp-log-debug to log a debug message ;
 
 During one run, the script can update all necessary values any number of time.
 
