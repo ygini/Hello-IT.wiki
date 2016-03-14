@@ -8,6 +8,10 @@ If you deploy configuration via a simple plist file, don't forget to update the 
 killall cfprefsd
 ```
 
+# Logs
+
+Logs are available and log level can be set via the **loglevel** key from 0 to 7.
+
 # Title and icon preferences
 
 Regarding the display style in the menu bar, you've two options: text or image.
