@@ -12,16 +12,16 @@ killall cfprefsd
 
 Regarding the display style in the menu bar, you've two options: text or image.
 
-The application will use _com.github.ygini.Hello-IT_ preferences and look for title and icon keys.
+The application will use _com.github.ygini.Hello-IT_ preferences and look for **title**, **icon** and **iconformat** keys.
 
-If the application is able to load an image from the icon value, it will be used, otherwise it fallback on the title content. So always keep a string value for title key.
+For **icon** key, you must specify a folder path on the local system with image set for menu bar inside it, named according to the following documentation. 
 
-For icon key, you must specify a folder path on the local system with target image named according the documentation. 
+The special value _default_ for **icon** key is used to display the default Hello IT icon set.
 
-The special value _default_ is used to display the default Hello IT icon set.
+When using custom image, your target folder must contain the followings files to support all functionalities:
 
-When using custom image, your target folder must contain one image named _statusbar_ and _statusbar@2x_ and may contain the followings:
-
+* statusbar
+* statusbar@2x
 * statusbar-dark
 * statusbar-dark@2x
 * statusbar-error-dark
@@ -41,13 +41,15 @@ When using custom image, your target folder must contain one image named _status
 * statusbar-warning
 * statusbar-warning@2x
 
-When using custom image, the key _iconformat_ must be set to the right extension used by your icons.
+When using custom image, the key **iconformat** must be set to the right extension used by your icons.
 
-When the app is looking to OK state in dark mode with png iconformat, here is the list of priority:
+For example, when the app is looking to OK state in dark mode with png iconformat, here is the list of priority:
 
 1. custom statusbar-ok-dark.png
 2. custom statusbar-ok.png
-3. default statusbar-ok-dark.png
+3. default statusbar-ok-dark
+
+If something is set for the **icon** key, an image will be used according to the previous list of priority, otherwise it use the **title** key to set a string value. Color for the text mode are automatically managed.
 
 # Content
 
