@@ -41,11 +41,13 @@ When using custom image, your target folder must contain one image named _status
 * statusbar-warning
 * statusbar-warning@2x
 
-When the app is looking to OK state in dark mode, here is the list of priority:
+When using custom image, the key _iconformat_ must be set to the right extension used by your icons.
 
-1. custom statusbar-ok-dark
-2. custom statusbar-ok
-3. default statusbar-ok-dark
+When the app is looking to OK state in dark mode with png iconformat, here is the list of priority:
+
+1. custom statusbar-ok-dark.png
+2. custom statusbar-ok.png
+3. default statusbar-ok-dark.png
 
 # Content
 
