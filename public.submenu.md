@@ -22,9 +22,9 @@ and may contains those:
 
 # State
 
-If submenu items display a status via a testState property (like built-in test functions) the menu will automatically resume it in its own state.
+If submenu items display a status via a **testState** property (like built-in test functions) the menu will automatically resume it in its own state.
 
-You can avoid this behavior by setting the skipForGlobalState key to no in sub item settings dictionary. For example, the Internet state wont be taken as a watched state:
+You can avoid this behavior by setting the **skipForGlobalState** key to _NO_ in sub item settings dictionary. For example, the Internet state wont be taken as a watched state:
 
 ```
 ...
