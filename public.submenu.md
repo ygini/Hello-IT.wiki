@@ -24,7 +24,7 @@ and may contains those:
 
 If submenu items display a status via a **testState** property (like built-in test functions) the menu will automatically resume it in its own state.
 
-You can avoid this behavior by setting the **skipForGlobalState** key to false in sub item settings dictionary. For example, the Internet state wont be taken as a watched state:
+You can avoid this behavior by setting the **skipForGlobalState** key to _true_ in sub item settings dictionary. For example, the Internet state wont be taken as a watched state:
 
 ```
 ...
@@ -50,7 +50,7 @@ You can avoid this behavior by setting the **skipForGlobalState** key to false i
                             <integer>60</integer>
                             <key>title</key>
                             <string>Internet</string>
-                            <key> skipForGlobalState </key>
+                            <key>skipForGlobalState</key>
                             </true>
                         </dict>
                     </dict>
