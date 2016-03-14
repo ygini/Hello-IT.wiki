@@ -16,7 +16,35 @@ The application will use _com.github.ygini.Hello-IT_ preferences and look for ti
 
 If the application is able to load an image from the icon value, it will be used, otherwise it fallback on the title content. So always keep a string value for title key.
 
-For icon key, you must specify a image path on the local system. The special value _default_ is used to display the default Hello IT icon.
+For icon key, you must specify a folder path on the local system with target image named according the documentation. 
+
+The special value _default_ is used to display the default Hello IT icon set.
+
+When using custom image, your target folder must contain one image named _statusbar_ and _statusbar@2x_ and may contain the followings:
+
+* statusbar-dark
+* statusbar-dark@2x
+* statusbar-error-dark
+* statusbar-error-dark@2x
+* statusbar-error
+* statusbar-error@2x
+* statusbar-ok-dark
+* statusbar-ok-dark@2x
+* statusbar-ok
+* statusbar-ok@2x
+* statusbar-unavailable-dark
+* statusbar-unavailable-dark@2x
+* statusbar-unavailable
+* statusbar-unavailable@2x
+* statusbar-warning-dark
+* statusbar-warning-dark@2x
+* statusbar-warning
+* statusbar-warning@2x
+
+When the app is looking to OK state in dark mode, here is the list of priority:
+1. custom statusbar-ok-dark
+2. custom statusbar-ok
+3. default statusbar-ok-dark
 
 # Content
 
