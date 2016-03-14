@@ -12,7 +12,7 @@ killall cfprefsd
 
 Logs are available and log level can be set via the **loglevel** key from 0 to 7.
 
-# Title and icon preferences
+# Menu bar look
 
 Regarding the display style in the menu bar, you've two options: text or image.
 
