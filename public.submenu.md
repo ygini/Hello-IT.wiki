@@ -51,7 +51,7 @@ You can avoid this behavior by setting the **skipForGlobalState** key to _true_ 
                             <key>title</key>
                             <string>Internet</string>
                             <key>skipForGlobalState</key>
-                            </true>
+                            <true/>
                         </dict>
                     </dict>
                 </array>
