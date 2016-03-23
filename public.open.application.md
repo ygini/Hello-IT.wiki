@@ -8,7 +8,7 @@ The main implementation of this function is made in the OpenApplication plugins 
 
 # Settings
 
-To specify the app to open, twi scenarios are available, an app name and an optional file path to open with OR an app path with custom args.
+To specify the app to open, two scenarios are available, an app name and an optional file path to open with OR an app path with custom args.
 
 ## Common settings
 * "title" a string used to define the text displayed by the item in the menu ;
