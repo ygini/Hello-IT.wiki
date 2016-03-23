@@ -13,13 +13,20 @@ To specify the app to open, twi scenarios are available, an app name and an opti
 ## Common settings
 * "title" a string used to define the text displayed by the item in the menu ;
 
-## App name and file
+## Target app
+
+The target application can be set in two way.
+
+### App name and file
 * "app" a string, the name of the Application on disk without .app (TextEdit for example) ;
 * "file" an optional string representing the full path of an file that you want to open with the application (~ supported).
 
-## App path and args
+### App path and args
 * "appURL" a string representing the absolute path for the target application
 * "args" an array of strings representing the arguments
+
+## Advanced settings
+* "hideIfNotAvailable" is a boolean value, set to true and the menu item will be hidden if the target app isn't available on the local system. Default is false.
 
 # Notes
 
