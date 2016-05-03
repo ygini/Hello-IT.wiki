@@ -1,35 +1,25 @@
-You can launch the app using a LaunchAgent installed in `/Library/LaunchAgents/`
+Since v1.2, Hello-IT is distributed as a package and behave as a LaunchAgent without KeepAlive enabled.
 
-Build the file `com.github.ygini.hello-it.plist` and fill it with the following:
+If you want to enable KeepAlive feature, you must execute this script as root after the package installation.
 
-```plist
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-  <dict>
-    <key>KeepAlive</key>
-    <true/>
-    <key>Label</key>
-    <string>com.github.ygini.hello-it</string>
-    <key>ProgramArguments</key>
-    <array>
-      <string>/Applications/Hello IT.app/Contents/MacOS/Hello IT</string>
-    </array>
-    <key>RunAtLoad</key>
-    <true/>
-  </dict>
-</plist>
+```
+#!/bin/bash
+
+/usr/libexec/PlistBuddy -c "Set :KeepAlive true" /Library/LaunchAgents/com.github.ygini.hello-it.plist
+
+while read shortname
+do
+    uid=$(id -u "$shortname")
+
+    if [ -n "$uid" ]
+    then
+        /bin/launchctl asuser "$uid" /bin/launchctl unload /Library/LaunchAgents/com.github.ygini.hello-it.plist
+        /bin/launchctl asuser "$uid" /bin/launchctl remove com.github.ygini.hello-it
+        /bin/launchctl asuser "$uid" /bin/launchctl load /Library/LaunchAgents/com.github.ygini.hello-it.plist
+    fi
+done < <(ps aux | grep "MacOS/[F]inder" | awk '{print $1}')
+
+exit 0
 ```
 
-If you want users to be able to quit Hello IT, feel free to remove the two lines labeled:
-
-```plist
-<key>KeepAlive</key>
-<true/>
-```
-
-Otherwise, the app will re-launch for users.
-
-## Note
-
-The LaunchAgent above assumes Hello IT is installed in `/Applications`
+This script will update the LaunchAgent settings and restart every Hello-IT instance started for every local users.
