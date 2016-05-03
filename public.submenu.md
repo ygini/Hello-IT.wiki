@@ -20,6 +20,12 @@ Those dictionaries must contains the following keys:
 and may contains those:
 * "settings" a dictionary of options to pass to the function, read the function doc to know more about this.
 
+# Image
+
+If submenu items has imagePath key, the string will be used as full path to be displayed on the left of the menu item. Really useful to improve accessibility.
+
+Take care to image size, it will be displayed full size…
+
 # State
 
 If submenu items display a status via a **testState** property (like built-in test functions) the menu will automatically resume it in its own state.
