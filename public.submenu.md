@@ -22,7 +22,15 @@ and may contains those:
 
 # Image
 
-If submenu items has imagePath key, the string will be used as full path to be displayed on the left of the menu item. Really useful to improve accessibility.
+If submenu items has **imagePath** key, the string will be used as full path to be displayed on the left of the menu item.
+
+If **imagePath** key is not set, Hello IT will look for **imageBaseName** key. This must be the base name for your icon in png file format located in `/Library/Application Support/com.github.ygini.hello-it/CustomImageForItem`.
+
+For example, if **imageBaseName** is set to `network`, the app will look after the following resources:
+* `/Library/Application Support/com.github.ygini.hello-it/CustomImageForItem/network.png`
+* `/Library/Application Support/com.github.ygini.hello-it/CustomImageForItem/network@2x.png`
+* `/Library/Application Support/com.github.ygini.hello-it/CustomImageForItem/network-dark.png`
+* `/Library/Application Support/com.github.ygini.hello-it/CustomImageForItem/network-dark@2x.png`
 
 Take care to image size, it will be displayed full size…
 
