@@ -62,6 +62,8 @@ You can avoid this behavior by setting the **skipForGlobalState** key to _true_ 
                             <string>73a78ff5bd7e5e88aa445826d4d6eecb</string>
                             <key>repeat</key>
                             <integer>60</integer>
+                            <key>imageBaseName</key>
+                            <string>network</string>
                             <key>title</key>
                             <string>Internet</string>
                             <key>skipForGlobalState</key>
