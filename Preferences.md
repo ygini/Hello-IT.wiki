@@ -16,44 +16,37 @@ Logs are available and log level can be set via the **loglevel** key from 0 to 7
 
 Regarding the display style in the menu bar, you've two options: text or image.
 
-The application will use _com.github.ygini.Hello-IT_ preferences and look for **title**, **icon** and **iconformat** keys.
+The application will use _com.github.ygini.Hello-IT_ preferences and look for **title** keys. If the **title** key is present, text based menu item will be generated.
 
-For **icon** key, you must specify a folder path on the local system with image set for menu bar inside it, named according to the following documentation. 
+If no **title** key are set, the app will look for an icon. If you want to deploy custom icon for Hello IT, you MUST deploy them at `/Library/Application Support/com.github.ygini.hello-it/CustomStatusBarIcon` and nowhere else.
 
-The special value _default_ for **icon** key is used to display the default Hello IT icon set.
+The old behavior with composite path isn't supported anymore.
 
-When using custom image, your target folder must contain the followings files to support all functionalities:
+Custom image in `/Library/Application Support/com.github.ygini.hello-it/CustomStatusBarIcon` MUST be in png file format and MUST use the following names:
+* statusbar.png
+* statusbar@2x.png
+* statusbar-dark.png
+* statusbar-dark@2x.png
+* statusbar-error-dark.png
+* statusbar-error-dark@2x.png
+* statusbar-error.png
+* statusbar-error@2x.png
+* statusbar-ok-dark.png
+* statusbar-ok-dark@2x.png
+* statusbar-ok.png
+* statusbar-ok@2x.png
+* statusbar-unavailable-dark.png
+* statusbar-unavailable-dark@2x.png
+* statusbar-unavailable.png
+* statusbar-unavailable@2x.png
+* statusbar-warning-dark.png
+* statusbar-warning-dark@2x.png
+* statusbar-warning.png
+* statusbar-warning@2x.png
 
-* statusbar
-* statusbar@2x
-* statusbar-dark
-* statusbar-dark@2x
-* statusbar-error-dark
-* statusbar-error-dark@2x
-* statusbar-error
-* statusbar-error@2x
-* statusbar-ok-dark
-* statusbar-ok-dark@2x
-* statusbar-ok
-* statusbar-ok@2x
-* statusbar-unavailable-dark
-* statusbar-unavailable-dark@2x
-* statusbar-unavailable
-* statusbar-unavailable@2x
-* statusbar-warning-dark
-* statusbar-warning-dark@2x
-* statusbar-warning
-* statusbar-warning@2x
+`/Library/Application Support/com.github.ygini.hello-it/CustomStatusBarIcon` is created empty by the package, you just have to move an image according to specification and Hello IT will use it.
 
-When using custom image, the key **iconformat** must be set to the right extension used by your icons.
-
-For example, when the app is looking to OK state in dark mode with png iconformat, here is the list of priority:
-
-1. custom statusbar-ok-dark.png
-2. custom statusbar-ok.png
-3. default statusbar-ok-dark
-
-If something is set for the **icon** key, an image will be used according to the previous list of priority, otherwise it use the **title** key to set a string value. Color for the text mode are automatically managed.
+If nothing usable is found in `/Library/Application Support/com.github.ygini.hello-it/CustomStatusBarIcon`, the default image will be used.
 
 # Content
 
