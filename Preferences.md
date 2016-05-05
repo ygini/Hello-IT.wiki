@@ -90,6 +90,8 @@ Here is a sample preference file:
                             <integer>60</integer>
                             <key>title</key>
                             <string>Internet</string>
+                            <key>imageBaseName</key>
+                            <string>network</string>
                         </dict>
                     </dict>
                 </array>
@@ -121,8 +123,6 @@ Here is a sample preference file:
             <string>public.quit</string>
         </dict>
     </array>
-    <key>title</key>
-    <string>Hello IT</string>
 </dict>
 </plist>
 ```
