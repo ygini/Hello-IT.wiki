@@ -58,7 +58,8 @@ hitp-tooltip: Hello World
 ```
 # Settings
 
-The settings must be organized in a dictionary who must contain:
+The settings must be organized in a dictionary who must contain one of this key:
+* "script" the name of the script (extension included) located in /Library/Application Support/com.github.ygini.hello-it/CustomScripts ;
 * "path" a string representing the script location ;
 And may contain:
 * "repeat" an integer representing the number of seconds between each tries, 0 mean no repeat mode, the default is 0 ;
