@@ -94,3 +94,112 @@ args: <plist>
 network: 1
 /path/to/your/script run -a 1 -v -S test base64_data 0_or_1
 ```
+
+# Use the shared bash lib
+
+The script based item is a really complex item, it can be used to handle many complexe scenario. The original idea was to allow people to contribute to Hello IT by building new module in an other language.
+
+But many people use it to simple package custom action like cleaning Office temp files or triggering a Chef run.
+
+To simplify the use for IT purpose a shared lib is built-in Hello IT since v1.2.4 and can be used with the following canevas:
+
+```
+#!/bin/bash
+
+### The following line load the Hello IT bash script lib
+. "$HELLO_IT_SCRIPT_FOLDER/com.github.ygini.hello-it.scriptlib.sh"
+
+### This function is called when the user click on your item
+function onClickAction {
+    
+}
+
+### This function is called when you've set Hello IT to run your script on a regular basis
+function fromCronAction {
+    
+}
+
+### This function is called when Hello IT need to know the title to display
+### Use it to provide dynamic title at load.
+function setTitleAction {
+    
+}
+
+### The only things to do outside of a bash function is to call the main function defined by the Hello IT bash lib.
+main $@
+
+exit 0
+```
+
+## About args and options
+
+When using the Hello IT bash lib, you can access to your script settings in different ways.
+
+The global network state info is available via the ```$HELLO_IT_NETWORK_STATE``` variable.
+
+```args``` info are stored in a plist file path is stored in ```$HELLO_IT_PLIST_PATH```.
+
+```options``` array is accessible via ```$@``` variable inside ```setTitleAction```, ```fromCronAction```, ```onClickAction```.
+
+## All action doing the same
+
+If for all actions you want to do the same things, the following implementation is recommended:
+
+```
+#!/bin/bash
+
+. "$HELLO_IT_SCRIPT_FOLDER/com.github.ygini.hello-it.scriptlib.sh"
+
+function sharedImplementation {	
+
+}
+
+function onClickAction {
+    sharedImplementation $@
+}
+
+function fromCronAction {
+    sharedImplementation $@
+}
+
+function setTitleAction {
+    sharedImplementation $@
+}
+
+main $@
+
+exit 0
+```
+
+Don't forget that ```setTitleAction``` is called when Hello IT start (so at login time).
+
+## Interact with Hello IT
+
+The Hello IT bash lib provide custom function to interact with Hello IT
+
+```updateTitle``` update item title with first argument (don't forget quotes)
+
+```updateState``` update item state with first argument. The first argument must be on of the following:
+* ${STATE[0]} --> OK (Green light)
+* ${STATE[1]} --> Warning (Orange light)
+* ${STATE[2]} --> Error (Red light)
+* ${STATE[3]} --> Unavailable (Empty circle)
+* ${STATE[4]} --> No state to display (Nothing at all)
+
+```setEnabled``` enable or not the item to be clicked (first arg must be YES or NO)
+
+```setHidden``` hide or not the item (first arg must be YES or NO)
+
+```updateTooltip``` update item tooltip with first argument (don't forget quotes)
+
+## Logs
+
+To provide logs to Hello IT use one of the following function:
+* emergencyLog
+* alertLog
+* criticalLog
+* errorLog
+* warningLog
+* noticeLog
+* infoLog
+* debugLog
