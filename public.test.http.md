@@ -18,7 +18,7 @@ The settings must be organized in a dictionary who must contain keys:
  * "compare", in this case the content must be the same as the original one ;
  * "contain" to look for a strings inside the HTML body ;
 * "originalString" a string to use as original value with one of this previous mode ;
-* "repeat" an integer representing the number of seconds between each tries, 0 mean no repeat mode, the default is 0 ;
+* "ignoreSystemState", a boolean to ignore network state reported by the system (scenario with proxy or advanced filtering can push system to report false state) ;
 * "timeout" an integer representing the time in seconds before considering the service is unresponsive ;
 * "title" a string to use as a label for the menu item.
 
