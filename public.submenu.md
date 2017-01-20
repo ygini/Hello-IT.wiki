@@ -13,6 +13,7 @@ The main implementation of this function is made in the SubMenu plugin in the ma
 # Settings
 
 * "title" a string to display in the parent menu item ;
+* "stateSortScenario" an integer allowing you to tell if OK and Unavailable in subitem state must be shown as Unavailable (0, default) or OK (1) ;
 * "content" an array of dictionary describing included functions.
 
 Those dictionaries must contains the following keys:
