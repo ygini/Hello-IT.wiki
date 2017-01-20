@@ -19,6 +19,7 @@ The settings must be organized in a dictionary who must contain keys:
  * "contain" to look for a strings inside the HTML body ;
 * "originalString" a string to use as original value with one of this previous mode ;
 * "ignoreSystemState", a boolean to ignore network state reported by the system (scenario with proxy or advanced filtering can push system to report false state) ;
+* "failedConnection" and "unmatchingResult" are strings allowing you to specify the state to reflect for related test result, acceptable values are HITPluginTestStateError, HITPluginTestStateWarning, HITPluginTestStateUnavailable, HITPluginTestStateOK and HITPluginTestStateNone ;
 * "timeout" an integer representing the time in seconds before considering the service is unresponsive ;
 * "title" a string to use as a label for the menu item.
 
