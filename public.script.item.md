@@ -10,7 +10,11 @@ When the plugin call the script set in settings, it call it with two arguments.
 
 The first one is the command, it allow complex plugins to know the execution context. Supported values are:
 * "run", when the user clicks on the item
-* "periodic-run", when a repeat settings is used (each periodic call is called that way, you don't have to manage your own cron system)
+* "periodic-run", when a repeat setting is used (each periodic call is called that way, you don't have to manage your own cron system), must be specified in seconds in between each run as `integer` type
+```
+<key>periodic-run</key>
+<integer>60</integer>
+```
 * "title" during the application launch to set the title of the menu item.
 
 The second argument will be a plist of settings set by the sys admin, encoded in base64.
