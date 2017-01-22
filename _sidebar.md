@@ -3,6 +3,7 @@
 * [[Introduction|Home]]
 * [[Launching App]]
 * [[Preferences]]
+* [[Preferences subdomain]]
 * [[Functions]]
 * Public functions
  * [[public.open.application]]
