@@ -2,7 +2,7 @@
 
 Main preferences are located in `com.github.ygini.Hello-IT` domain as already described in this wiki.
 
-Additional sub domains can be added at wish by IT team to fit their need and must start by `com.github.ygini.Hello-IT.`.
+Additional subdomains can be added as desired by IT teams to fit their needs and must start with `com.github.ygini.Hello-IT.`.
 
 The goal is to allow you to target subset of Hello IT content to specific users.
 
