@@ -1,5 +1,3 @@
-###Table of Contents
-
 * [[Introduction|Home]]
 * [[Launching App]]
 * [[Preferences]]
