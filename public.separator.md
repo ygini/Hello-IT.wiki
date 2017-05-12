@@ -1,6 +1,6 @@
 # Introduction
 
-This function add a separator inside the menu.
+This function adds a separator inside the menu.
 
 # Main implementation
 
@@ -9,5 +9,13 @@ The main implementation of this function is made in the Separator plugin in the 
 # Settings
 
 No settings for this function.
+
+# Preference XML
+``` xml
+<dict>
+  <key>functionIdentifier</key>
+  <string>public.separator</string>
+</dict>
+```
 
 # Notes
