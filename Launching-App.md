@@ -1,4 +1,6 @@
-Since v1.2, Hello-IT is distributed as a package and behave as a LaunchAgent without KeepAlive enabled.
+##**Since v1.2.12, Hello-IT has KeepAlive Enabled by default!**
+
+### **Since v1.2, Hello-IT is distributed as a package.**
 
 If you want to enable KeepAlive feature, you must execute this script as root after the package installation.
 
