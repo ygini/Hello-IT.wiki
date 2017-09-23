@@ -72,4 +72,4 @@ It's up to you.
 
 ## Limitations
 
-At this time, subdomains are supported only if loaded for the user (`~/Library/Preferences`), for technical reasons, we aren't able to make it work at the computer level.
+At this time, subdomains are supported only if loaded for the user (`~/Library/Preferences`), for technical reasons, we aren't able to make it work at the computer level or via MDM.
