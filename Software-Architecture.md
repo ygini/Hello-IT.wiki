@@ -36,3 +36,32 @@ That's to say, if an item as the value `setA/email`, the final loading paths wil
 * `/Library/Application Support/com.github.ygini.hello-it/CustomImageForItem/setA/email-dark.png`
 
 If dark isn't available, the other one will be used.
+
+### Custom scripts
+
+One of the function supported by default by Hello-IT called `public.script.item` can run your own scripts to interact with the menu item. The script will be allowed to:
+* change the title
+* change the state
+* hide the item
+* be started on click
+* be started on a regular basis
+
+As for the custom image, reference to this script can be an absolute path, or can be relative to `CustomScripts` folder.
+
+### Custom status bar icon
+
+The default icon shown in the status bar can be changed to match your corporate identity and cultural needs. Doing so, you need to provide a full set of icon matching all the requested states.
+
+Here is the list:
+* statusbar.png
+* statusbar-error.png
+* statusbar-ok.png
+* statusbar-unavailable.png
+* statusbar-warning.png
+
+And of course, the dark variant:
+* statusbar-dark.png
+* statusbar-error-dark.png
+* statusbar-ok-dark.png
+* statusbar-unavailable-dark.png
+* statusbar-warning-dark.png
