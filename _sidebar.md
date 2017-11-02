@@ -5,6 +5,7 @@
 * [[Preferences]]
 * [[Preferences subdomain]]
 * [[Functions]]
+* [[Logs]]
 ### Public functions
 * [[public.open.application]]
 * [[public.open.resource]]
