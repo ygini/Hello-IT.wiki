@@ -11,11 +11,11 @@
 ### Public functions
 * [[public.open.application]]
 * [[public.open.resource]]
-* [[public.quit]]
 * [[public.separator]]
 * [[public.submenu]]
 * [[public.test.http]]
 * [[public.title]]
+* [[public.quit]]
 ### Dev & DevOps
 * [[public.script.item]]
 * [[Create your own functions|PluginCreation]]
