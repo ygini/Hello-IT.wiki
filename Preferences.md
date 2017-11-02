@@ -1,16 +1,22 @@
-# Distribution
+# Managing configuration
 
-Preferences can be located in any standard location for OS X (for instance `/Library/Preferences/com.github.ygini.Hello-IT.plist` or `~/Library/Preferences/com.github.ygini.Hello-IT.plist`). They can be distributed by any method, though MDM or MCX in "always" mode is recommended for security reasons. Chef or Puppet with regular compliance checks are OK too.
+To configure Hello-IT, you need to provide a config file for the domain com.github.ygini.Hello-IT. It can be deployed via a regular pref file or MDM/MCX settings.
 
-If you deploy configuration via a simple plist file, don't forget to update the pref cache with the following command:
+Though MDM or MCX, the "always" mode is recommended for security reasons.
+
+Deployment and management via Chef or Puppet is also possible. Available resources for this kind of deployment are:
+* https://github.com/pinterest/it-cpe-cookbooks/tree/master/cpe_helloit
+
+## Configuration test
+
+During your test, you will certainly use a "manual" plist file. If so, do not forget to clear the macOS cache with the following command:
 
 ```
 killall cfprefsd
 ```
 
-# Logs
+Also, you will need to understand what's going on in Hello-IT loading system when the result does not match your expectation. Please read the [[Logs]] documentation for that.
 
-Logs are available and log level can be set via the **loglevel** key from 0 to 7.
 
 # Menu bar look
 
