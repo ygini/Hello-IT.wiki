@@ -1,6 +1,6 @@
 # Introduction
 
-Hello-IT is a simple system tray menu fully configurable by the IT department to provide a self-service menu. Each item of the menu can:
+Hello-IT is a simple menu for the menu bar fully configurable by the IT department to provide a self-service menu. Each item of the menu can:
 * display a state of service
 * display a local information
 * run a command
