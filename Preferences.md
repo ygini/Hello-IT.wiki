@@ -17,124 +17,172 @@ killall cfprefsd
 
 Also, you will need to understand what's going on in Hello-IT loading system when the result does not match your expectation. Please read the [[Logs]] documentation for that.
 
-
-# Menu bar look
-
-Regarding the display style in the menu bar, you've two options: text or image.
-
-The application will use _com.github.ygini.Hello-IT_ preferences and look for **title** keys. If the **title** key is present, text based menu item will be generated.
-
-If no **title** key are set, the app will look for an icon. If you want to deploy custom icon for Hello IT, you MUST deploy them at `/Library/Application Support/com.github.ygini.hello-it/CustomStatusBarIcon` and nowhere else.
-
-The old behavior with composite path isn't supported anymore.
-
-Custom image in `/Library/Application Support/com.github.ygini.hello-it/CustomStatusBarIcon` MUST be in png file format and MUST use the following names:
-* statusbar.png
-* statusbar@2x.png
-* statusbar-dark.png
-* statusbar-dark@2x.png
-* statusbar-error-dark.png
-* statusbar-error-dark@2x.png
-* statusbar-error.png
-* statusbar-error@2x.png
-* statusbar-ok-dark.png
-* statusbar-ok-dark@2x.png
-* statusbar-ok.png
-* statusbar-ok@2x.png
-* statusbar-unavailable-dark.png
-* statusbar-unavailable-dark@2x.png
-* statusbar-unavailable.png
-* statusbar-unavailable@2x.png
-* statusbar-warning-dark.png
-* statusbar-warning-dark@2x.png
-* statusbar-warning.png
-* statusbar-warning@2x.png
-
-`/Library/Application Support/com.github.ygini.hello-it/CustomStatusBarIcon` is created empty by the package, you just have to move an image according to specification and Hello IT will use it.
-
-If nothing usable is found in `/Library/Application Support/com.github.ygini.hello-it/CustomStatusBarIcon`, the default image will be used.
-
 # Content
 
-Here is a sample preference file:
+The content and look of the Hello-IT menu will be customized by a single preference domain. Complexe scenario might lead to an long XML file hard to read. 
+
+It's recommended to store the reference config file on a versioning system. Avoid using your MDM as your main source of storage for your reference configuration and always keep access to your previous version. This could avoid you some pain…
 
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-    <key>content</key>
-    <array>
-        <dict>
-            <key>functionIdentifier</key>
-            <string>public.title</string>
-            <key>settings</key>
-            <dict>
-                <key>title</key>
-                <string>Hello IT default content</string>
-            </dict>
-        </dict>
-        <dict>
-            <key>functionIdentifier</key>
-            <string>public.submenu</string>
-            <key>settings</key>
-            <dict>
-                <key>content</key>
-                <array>
-                    <dict>
-                        <key>functionIdentifier</key>
-                        <string>public.test.http</string>
-                        <key>settings</key>
-                        <dict>
-                            <key>URL</key>
-                            <string>http://captive.apple.com</string>
-                            <key>mode</key>
-                            <string>md5</string>
-                            <key>originalString</key>
-                            <string>73a78ff5bd7e5e88aa445826d4d6eecb</string>
-                            <key>repeat</key>
-                            <integer>60</integer>
-                            <key>title</key>
-                            <string>Internet</string>
-                            <key>imageBaseName</key>
-                            <string>network</string>
-                        </dict>
-                    </dict>
-                </array>
-                <key>title</key>
-                <string>Services state</string>
-            </dict>
-        </dict>
-        <dict>
-            <key>functionIdentifier</key>
-            <string>public.separator</string>
-        </dict>
-        <dict>
-            <key>functionIdentifier</key>
-            <string>public.open.resource</string>
-            <key>settings</key>
-            <dict>
-                <key>URL</key>
-                <string>https://www.apple.com</string>
-                <key>title</key>
-                <string>Apple</string>
-            </dict>
-        </dict>
-        <dict>
-            <key>functionIdentifier</key>
-            <string>public.separator</string>
-        </dict>
-        <dict>
-            <key>functionIdentifier</key>
-            <string>public.quit</string>
-        </dict>
-    </array>
+	<key>functionIdentifier</key>
+	<string>public.submenu</string>
+	<key>settings</key>
+	<dict>
+		<key>title</key>
+		<string>Custom Menu Title</string>
+		<key>content</key>
+		<array>
+			<dict>
+				<key>functionIdentifier</key>
+				<string>public.test.http</string>
+				<key>settings</key>
+				<dict>
+					<key>URL</key>
+					<string>https://raw.githubusercontent.com/ygini/Hello-IT/975ff834701153c3a4cdf91991a9860334645eb9/staticfiles/internet_test.txt</string>
+					<key>mode</key>
+					<string>md5</string>
+					<key>originalString</key>
+					<string>ccf41dc8262810b99142b5627d27c25e</string>
+					<key>ignoreSystemState</key>
+					<true/>
+					<key>repeat</key>
+					<integer>60</integer>
+					<key>title</key>
+					<string>Internet</string>
+				</dict>
+			</dict>
+			<dict>
+				<key>functionIdentifier</key>
+				<string>public.separator</string>
+			</dict>
+			<dict>
+				<key>functionIdentifier</key>
+				<string>public.submenu</string>
+				<key>settings</key>
+				<dict>
+					<key>content</key>
+					<array>
+						<dict>
+							<key>functionIdentifier</key>
+							<string>public.script.item</string>
+							<key>settings</key>
+							<dict>
+								<key>script</key>
+								<string>com.github.ygini.hello-it.createDesktop.sh</string>
+								<key>title</key>
+								<dict>
+									<key>en</key>
+									<string>Presenter Mode</string>
+									<key>fr</key>
+									<string>Mode présentateur</string>
+								</dict>
+							</dict>
+						</dict>
+						<dict>
+							<key>functionIdentifier</key>
+							<string>public.open.application</string>
+							<key>settings</key>
+							<dict>
+								<key>app</key>
+								<string>Managed Software Center</string>
+								<key>title</key>
+								<dict>
+									<key>en</key>
+									<string>Managed Software Center</string>
+									<key>fr</key>
+									<string>Centre de gestion des logiciels</string>
+								</dict>
+							</dict>
+						</dict>
+					</array>
+					<key>title</key>
+					<dict>
+						<key>en</key>
+						<string>Self-Service</string>
+						<key>fr</key>
+						<string>Libre-service</string>
+					</dict>
+				</dict>
+			</dict>
+			<dict>
+				<key>functionIdentifier</key>
+				<string>public.separator</string>
+			</dict>
+			<dict>
+				<key>functionIdentifier</key>
+				<string>public.open.resource</string>
+				<key>settings</key>
+				<dict>
+					<key>URL</key>
+					<string>https://portal.office.com</string>
+					<key>title</key>
+					<string>Office 365</string>
+				</dict>
+			</dict>
+			<dict>
+				<key>functionIdentifier</key>
+				<string>public.open.resource</string>
+				<key>settings</key>
+				<dict>
+					<key>URL</key>
+					<string>https://www.dropbox.com/</string>
+					<key>title</key>
+					<string>Dropbox Business</string>
+				</dict>
+			</dict>
+			<dict>
+				<key>functionIdentifier</key>
+				<string>public.separator</string>
+			</dict>
+			<dict>
+				<key>functionIdentifier</key>
+				<string>public.script.item</string>
+				<key>settings</key>
+				<dict>
+					<key>script</key>
+					<string>com.github.ygini.hello-it.ip.sh</string>
+					<key>repeat</key>
+					<integer>60</integer>
+				</dict>
+			</dict>
+			<dict>
+				<key>functionIdentifier</key>
+				<string>public.script.item</string>
+				<key>settings</key>
+				<dict>
+					<key>script</key>
+					<string>com.github.ygini.hello-it.hostname.sh</string>
+					<key>repeat</key>
+					<integer>60</integer>
+					<key>args</key>
+					<dict>
+						<key>format</key>
+						<string>%C</string>
+					</dict>
+				</dict>
+			</dict>
+			<dict>
+				<key>functionIdentifier</key>
+				<string>public.separator</string>
+			</dict>
+			<dict>
+				<key>functionIdentifier</key>
+				<string>public.quit</string>
+			</dict>
+		</array>
+	</dict>
 </dict>
 </plist>
 ```
 
-This preference file will be interpreted by the plugin handling the public.submenu function. By default this function is handled by [[public.submenu]].
+As you can see, the initial menu available on the menu bar is defined by the preference itself. Someone with good developer skills could use this to completely change the look of Hello-IT and use popover instead of menu for example.
 
-The title in the root dictionary will be the title of the status item, and in the content array, you find the definition of each item, in the display order (from top to bottom), with associated settings for selected function.
+For the standard Open Source version, you must use [[public.submenu]] as initial function.
 
-For more details about the loading process, read the [[public.submenu]] documentation.
+The key `settings.title` of the outer dictionary (here set to `Custom Menu Title`) will be the title displayed in the menu bar. To use the image option (default one or custom as described in [[Application Description]]), just remove this value and key to let only the `settings.content` one.
+
+This is here the only specific information related to the initial menu. Everything else will act as a standard submenu and so, you will find all informations reading the [[public.submenu]] documentation.
