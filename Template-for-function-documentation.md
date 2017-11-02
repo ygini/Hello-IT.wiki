@@ -27,3 +27,7 @@ The settings dictionary contain all informations you can set to use this functio
 ```
 
 # More informations
+
+## Main implementation
+
+The main implementation of this function is made in the XYZ plugin from the main project.
