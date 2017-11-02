@@ -1,21 +1,24 @@
-# Introduction
+# Function description
+
+## Goal
 
 This function adds a separator inside the menu.
 
-# Main implementation
-
-The main implementation of this function is made in the Separator plugin in the main project.
-
-# Settings
+## Settings
 
 No settings for this function.
 
-# Preference XML
-``` xml
+## Sample settings
+
+```
 <dict>
   <key>functionIdentifier</key>
   <string>public.separator</string>
 </dict>
 ```
 
-# Notes
+# More informations
+
+## Main implementation
+
+The main implementation of this function is made in the Separator plugin from the main project.
