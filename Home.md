@@ -1,8 +1,15 @@
 # Introduction
-Hello IT is a fully configurable menu bar item made for IT departments. It allows system administrators and help desk staff to provide a simple and accessible application which serves to be the first port of call for users who require support.
 
-The application is built by plugins loaded via configuration files. Administrators can create and push a global preference for _com.github.ygini.Hello-IT_ domain (via file deployment, MCX, MDM…) and setup the Hello IT app to be launched at login time (for example, [[via a LaunchAgent|Launching App]]).
+Hello-IT is a simple system tray menu fully configurable by the IT department to provide a self-service menu. Each item of the menu can:
+* display a state of service
+* display a local information
+* run a command
+* open an app or a resource 
 
-When the application starts, it adds a custom menu bar item, with no Dock icon. The menu is populated at launch from contents within the preference file.
+![Application Screenshot](https://github.com/ygini/Hello-IT/Docs/screenshot.png?raw=true "Hello IT")
 
-In this wiki you will find all the details needed to build your preference file, information on how existing plugins work and instructions on how to build your own.
+To keep your Hello-IT deployment up to date, please use the AutoPkg recipe available on [Yoann's recipes repo][https://github.com/autopkg/ygini-recipes]
+
+As a first read of this documentation, please read the [[Application Description]] page. This will help you to understand the general behaviour of Hello-IT and all the elements that will be used.
+
+Once you understood the global scenario, you can start reading the [[Preferences]] page.
