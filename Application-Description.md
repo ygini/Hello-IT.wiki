@@ -53,17 +53,17 @@ As for the custom image, reference to this script can be an absolute path, or ca
 The default icon shown in the status bar can be changed to match your corporate identity and cultural needs. Doing so, you need to provide a full set of icon matching all the requested states.
 
 Here is the list:
-* statusbar.png
-* statusbar-error.png
-* statusbar-ok.png
-* statusbar-unavailable.png
-* statusbar-warning.png
+* `statusbar.png`
+* `statusbar-error.png`
+* `statusbar-ok.png`
+* `statusbar-unavailable.png`
+* `statusbar-warning.png`
 
 And of course, the dark variant:
-* statusbar-dark.png
-* statusbar-error-dark.png
-* statusbar-ok-dark.png
-* statusbar-unavailable-dark.png
-* statusbar-warning-dark.png
+* `statusbar-dark.png`
+* `statusbar-error-dark.png`
+* `statusbar-ok-dark.png`
+* `statusbar-unavailable-dark.png`
+* `statusbar-warning-dark.png`
 
 For each file, be sure to include the regular version of the icon and the `@2x` one for retina display.
