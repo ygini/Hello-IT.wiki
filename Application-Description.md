@@ -65,3 +65,5 @@ And of course, the dark variant:
 * statusbar-ok-dark.png
 * statusbar-unavailable-dark.png
 * statusbar-warning-dark.png
+
+For each file, be sure to include the regular version of the icon and the `@2x` one for retina display.
