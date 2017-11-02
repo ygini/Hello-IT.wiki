@@ -1,54 +1,85 @@
-# Introduction
+# Function description
 
-This function allow you to use a script as main implementation. The script will be able to update the menu item title and the state. It will also be able to disable the menu item.
+## Goal
 
-# Main implementation
+This function allow you to use a script as main implementation. 
 
-The main implementation of this function is made in the ScriptedItem plugin in the main project.
+The script will be able to update the title, the state, hide or disable the menu item.
 
-When the plugin call the script set in settings, it call it with two arguments.
+## Settings
 
-The first one is the command, it allow complex plugins to know the execution context. Supported values are:
-* "run", when the user clicks on the item
-* "periodic-run", when a repeat setting is used (each periodic call is called that way, you don't have to manage your own cron system), must be specified in seconds in between each run as `integer` type
+The settings dictionary contain all informations you can set to use this function. Here is a description of each.
+
+| Key           | Type                                            | Description                     |
+| ------------- | ----------------------------------------------- | ------------------------------- |
+| title         | Translatable string (see: [[Label translation]])| Item's title shown in the menu  |
+| script | String | Name of the script (extension included) located in `/Library/Application Support/com.github.ygini.hello-it/CustomScripts` |
+| path | String | Full path for the script to run |
+| repeat | Integer (optional) | Number of seconds between each periodic run, 0 mean no repeat mode, default is 0 |
+| options | Array of string (optional) | Array of string given as command line argument |
+| args | Dictionary (optional) | Set of information that will be encoded in base64 for the script |
+| network | Boolean (optional) | Specify that the script is network related and so, will be notified of any changes. The network state update will be sent to the script as a third argument when this settings is set to YES |
+
+You must have `script` OR `path` key, but not both.
+
+
+## Sample settings
+
 ```
-<key>periodic-run</key>
-<integer>60</integer>
+<key>title</key>
+<dict>
+	<key>en</key>
+	<string>Self-Service</string>
+	<key>fr</key>
+	<string>Libre-service</string>
+</dict>
 ```
-* "title" during the application launch to set the title of the menu item.
 
-The second argument will be a plist of settings set by the sys admin, encoded in base64.
+# More informations
 
-During the execution, the script must use the stdout to talk with the Hello IT application. This is required to update item state.
+## Main implementation
 
-To update item's settings, the script must write specific line starting by "hitp-<a value>:" on stdout.
+The main implementation of this function is made in the ScriptedItem plugin from the main project.
 
-Supported values are:
-* hitp-title to update the item title ;
-* hitp-state to update the item state, supported values are:
- * ok ;
- * warning ;
- * error ;
- * unavailable ;
- * none ;
-* hitp-enabled to disable or enable the menu item, supported values are:
- * YES ;
- * NO ;
-* hitp-hidden to hide or not the menu item, supported values are:
- * YES ;
- * NO ;
-* hitp-tooltip to update the item tool tip ;
-* hitp-log-emerg to log an emergency message ;
-* hitp-log-alert to log an alert message ;
-* hitp-log-crit to log a critical message ;
-* hitp-log-err to log an error message ;
-* hitp-log-warning to log a warning message ;
-* hitp-log-notice to log a notice message ;
-* hitp-log-info to log an info message ;
-* hitp-log-debug to log a debug message ;
+# Writing the script
+
+## Generic informations
+
+### Usage by Hello-IT
+
+When the plugin call the script set in settings, it call it with at least a verb allowing the script to know the execution context.
+
+| Verb | Scenario | 
+| run | User clicked on the menu item |
+| periodic-run | Script started by Hello-IT cron system |
+| title | Hello-IT is asking for the title to display on the menu item (during a refresh of the UI for example) |
+
+Interaction with Hello-IT from the script are done via stdout. A whole set of `hitp-` prefixed command is available and described below.
+
+You simply write a new line to stdout matching this format: `hitp-command: Value for Hello-IT`.
+
+### Supported commands
+
+| Command | Supported value | Usage |
+| hitp-title | Free form string | New title to show for the menu item |
+| hitp-state | `ok`, `warning`, `error`, `unavailable`, `none`| State to report for the menu item |
+| hitp-enabled | `YES`, `NO` | Enable or not the menu item (disabled ones will be visible but grayed out)
+| hitp-hidden | `YES`, `NO` | Hide or not the menu item |
+| hitp-tooltip | Free form string | Update the tooltip for the menu item |
+
+In addition to this list of command, you can also send logs to the system via Hello-IT. This will simplify the collection of logs by a common source in `Console.app`.
+
+All logs command support a free form string as value:
+* `hitp-log-emerg` to log an emergency message ;
+* `hitp-log-alert` to log an alert message ;
+* `hitp-log-crit` to log a critical message ;
+* `hitp-log-err` to log an error message ;
+* `hitp-log-warning` to log a warning message ;
+* `hitp-log-notice` to log a notice message ;
+* `hitp-log-info` to log an info message ;
+* `hitp-log-debug` to log a debug message ;
 
 During one run, the script can update all necessary values any number of time.
-
 
 A script output example could be:
 ```
@@ -60,46 +91,43 @@ hitp-title: Regular title
 hitp-enabled: YES
 hitp-tooltip: Hello World
 ```
-# Settings
 
-The settings must be organized in a dictionary who must contain one of this key:
-* "script" the name of the script (extension included) located in ```/Library/Application Support/com.github.ygini.hello-it/CustomScripts``` ;
-* "path" a string representing the script location ;
-And may contain:
-* "repeat" an integer representing the number of seconds between each tries, 0 mean no repeat mode, the default is 0 ;
-* "options" an array of string given to the script as it is ;
-* "args" a dictionary of arguments to pass to the script as a base64 encoded XML plist ;
-* "network" a boolean value to use the global network state feature (see plugin creation documentation), the network state update will be sent to the script as a third argument when this settings is set to YES.
+### More about the options and arguments
 
-In the end, your script will be run like that:
+To explicit the run of your script, here is some example:
 
 ```
-options: -a 1 -v -S test
+# options: -a 1 -v -S test
 /path/to/your/script run -a 1 -v -S test
-
-args: <plist>
+```
+```
+# args: <dict>
 /path/to/your/script run base64_data
-
-options: -a 1 -v -S test
-args: <plist>
-network: 1
+```
+```
+# options: -a 1 -v -S test
+# args: <dict>
+# network: YES
 /path/to/your/script run -a 1 -v -S test base64_data
-
-options: -a 1 -v -S test
-network: 1
+```
+```
+# options: -a 1 -v -S test
+# network: YES
 /path/to/your/script run -a 1 -v -S test 0_or_1
-
-args: <plist>
-network: 1
+```
+```
+# args: <dict>
+# network: YES
 /path/to/your/script run base64_data 0_or_1
-
-options: -a 1 -v -S test
-args: <plist>
-network: 1
+```
+```
+# options: -a 1 -v -S test
+# args: <dict>
+# network: YES
 /path/to/your/script run -a 1 -v -S test base64_data 0_or_1
 ```
 
-# Use the shared bash lib
+## Script with Hello-IT bash lib
 
 The script based item is a really complex item, it can be used to handle many complexe scenario. The original idea was to allow people to contribute to Hello IT by building new module in an other language.
 
@@ -135,7 +163,7 @@ main $@
 exit 0
 ```
 
-## About args and options
+### About args and options
 
 When using the Hello IT bash lib, you can access to your script settings in different ways.
 
@@ -145,7 +173,7 @@ The global network state info is available via the ```$HELLO_IT_NETWORK_STATE```
 
 ```options``` array is accessible via ```$@``` variable inside ```setTitleAction```, ```fromCronAction```, ```onClickAction```.
 
-## All action doing the same
+### All action doing the same
 
 If for all actions you want to do the same things, the following implementation is recommended:
 
@@ -177,7 +205,7 @@ exit 0
 
 Don't forget that ```setTitleAction``` is called when Hello IT start (so at login time).
 
-## Interact with Hello IT
+### Interact with Hello IT
 
 The Hello IT bash lib provide custom function to interact with Hello IT
 
@@ -196,7 +224,7 @@ The Hello IT bash lib provide custom function to interact with Hello IT
 
 ```updateTooltip``` update item tooltip with first argument (don't forget quotes)
 
-## Logs
+### Logs
 
 To provide logs to Hello IT use one of the following function:
 * emergencyLog
