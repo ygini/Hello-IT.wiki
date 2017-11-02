@@ -24,12 +24,30 @@ If you want to list all know scheme in your system, you can use:
 ## Sample settings
 
 ```
-<key>title</key>
 <dict>
-	<key>en</key>
-	<string>Self-Service</string>
-	<key>fr</key>
-	<string>Libre-service</string>
+	<key>functionIdentifier</key>
+	<string>public.open.resource</string>
+	<key>settings</key>
+	<dict>
+		<key>URL</key>
+		<string>https://www.dropbox.com/sso/42</string>
+		<key>title</key>
+		<string>Dropbox Business</string>
+	</dict>
+</dict>
+```
+
+```
+<dict>
+	<key>functionIdentifier</key>
+	<string>public.open.resource</string>
+	<key>settings</key>
+	<dict>
+		<key>URL</key>
+		<string>rdp://vdi.corp.example.com</string>
+		<key>title</key>
+		<string>Your Windows Desktop</string>
+	</dict>
 </dict>
 ```
 
@@ -42,5 +60,4 @@ The main implementation of this function is made in the OpenResource plugin from
 The original implementation use NSURL and NSWorkspace classes from the Cocoa framework.
 
 That mean the URL string must be a URL that conforms to RFCs 2396, 1738 and 1808.
-
 
