@@ -1,4 +1,4 @@
-# General Informations
+## General Informations
 * [[Introduction|Home]]
 * [[Launching App]]
 * [[Preferences]]
