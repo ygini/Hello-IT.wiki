@@ -1,4 +1,4 @@
-Hello-IT is splitted in multiple components: the application, the plugins and the resources.
+Hello-IT is splitted in multiple components: the application, the plugins who provide functions and the resources.
 
 The application uses plugins located in multiple places, each plugin provide a function. Those functions allow IT teams to generate a custom service menu matching their needs.
 
@@ -8,7 +8,7 @@ The Hello-IT application is installed by default in `/Applications/Utilities` an
 
 LaunchAgent is managed via `/Library/LaunchAgents/com.github.ygini.hello-it.plist`
 
-## Plugins
+## Plugins & Functions
 
 Plugins are located in:
 * The PlugIns folder for the application itself;
@@ -20,3 +20,19 @@ And loaded in the same order. This mean, when multiple plugins provide the same 
 Each plugin can offer only one function, as identified by the `HITPFunctionIdentifier` key in bundle's `Info.plist`.
 
 Bundles are listed at the start of the application but loaded only if needed.
+
+## Resources
+
+Resources can be scripts or images that can be used by the application or the functions. The default location for all resources is in `/Library/Application Support/com.github.ygini.hello-it` where you can find three folders: `CustomImageForItem`, `CustomScripts` and `CustomStatusBarIcon`.
+
+### Custom images for items
+
+For each item in the Hello-IT menu you can show an image, a small letter next to the link to the webmail for example. This image can be referenced in the settings as an absolute path or a relative one to `CustomImageForItem`.
+
+When using this feature, image must be a png and could be declined in with a `-dark` version to follow the macOS look.
+
+That's to say, if an item as the value `setA/email`, the final loading paths will be:
+* `/Library/Application Support/com.github.ygini.hello-it/CustomImageForItem/setA/email.png`
+* `/Library/Application Support/com.github.ygini.hello-it/CustomImageForItem/setA/email-dark.png`
+
+If dark isn't available, the other one will be used.
