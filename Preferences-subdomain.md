@@ -23,13 +23,13 @@ It can be a simple item:
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-				<key>functionIdentifier</key>
-				<string>public.script.item</string>
-				<key>settings</key>
-				<dict>
-					<key>script</key>
-					<string>com.github.ygini.hello-it.controlstrip.presenter.sh</string>
-				</dict>
+	<key>functionIdentifier</key>
+	<string>public.script.item</string>
+	<key>settings</key>
+	<dict>
+		<key>script</key>
+		<string>com.github.ygini.hello-it.controlstrip.presenter.sh</string>
+	</dict>
 </dict>
 </plist>
 ```
