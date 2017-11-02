@@ -6,7 +6,7 @@ Hello-IT is a simple system tray menu fully configurable by the IT department to
 * run a command
 * open an app or a resource 
 
-![Application Screenshot](https://github.com/ygini/Hello-IT/Docs/screenshot.png?raw=true)
+![Application Screenshot](https://github.com/ygini/Hello-IT/raw/master/Docs/screenshot.png?raw=true)
 
 To keep your Hello-IT deployment up to date, please use the AutoPkg recipe available on [Yoann's recipes repo](https://github.com/autopkg/ygini-recipes).
 
