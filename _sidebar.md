@@ -1,5 +1,6 @@
-### General Informations
+### Information for all
 * [[Introduction|Home]]
+* [[Software Architecture]]
 * [[Launching App]]
 * [[Preferences]]
 * [[Preferences subdomain]]
