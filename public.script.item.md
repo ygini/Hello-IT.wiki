@@ -26,12 +26,21 @@ You must have `script` OR `path` key, but not both.
 ## Sample settings
 
 ```
-<key>title</key>
 <dict>
-	<key>en</key>
-	<string>Self-Service</string>
-	<key>fr</key>
-	<string>Libre-service</string>
+	<key>functionIdentifier</key>
+	<string>public.script.item</string>
+	<key>settings</key>
+	<dict>
+		<key>script</key>
+		<string>com.github.ygini.hello-it.hostname.sh</string>
+		<key>repeat</key>
+		<integer>60</integer>
+		<key>args</key>
+		<dict>
+			<key>format</key>
+			<string>%C</string>
+		</dict>
+	</dict>
 </dict>
 ```
 
