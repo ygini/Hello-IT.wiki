@@ -6,6 +6,10 @@ This function is used to check the content of a HTTP(S) web page. The aim of thi
 
 As an example, you can add two instance of this function, one for checking access to Internet server and an other for Intranet servers.
 
+As result of the test, the item will be red when no connectivity at all, orange for connectivity but wrong result, or green when everything is OK.
+
+The item won't display anything before the end of the first try.
+
 ## Settings
 
 The settings dictionary contain all informations you can set to use this function. Here is a description of each.
@@ -15,6 +19,11 @@ The settings dictionary contain all informations you can set to use this functio
 | title         | Translatable string (see: [[Label translation]])| Item's title shown in the menu  |
 | URL | String | URL to test |
 | mode | String | Comparaison algorithm you want to use (see below for acceptable values) |
+| originalString | String | Comparaison argument used by the one of the mode (expected value described below) |
+| ignoreSystemState | Boolean (optional) | Ignore network state reported by the system (scenario with proxy or advanced filtering can push system to report false state). Default is false |
+| failedConnection | String (optional) | State to report if the connection fail (see acceptable values below). Default is `HITPluginTestStateError` |
+| unmatchingResult | String (optional) | State to report if the test fail (see acceptable values below). Default is `HITPluginTestStateWarning` |
+| timeout | Integer (optional) | Time in seconds before considering the service is unresponsive. Default is 30 |
 
 ### Supported mode
 
@@ -26,6 +35,14 @@ The settings dictionary contain all informations you can set to use this functio
 
 The md5 hash can be created with `curl http://www.example.com | md5`
 
+### Acceptable state
+
+Reported state for unmatching result or fail connection can be:
+* `HITPluginTestStateError`
+* `HITPluginTestStateWarning`
+* `HITPluginTestStateUnavailable`
+* `HITPluginTestStateOK`
+* `HITPluginTestStateNone`
 
 ## Sample settings
 
@@ -44,3 +61,19 @@ The md5 hash can be created with `curl http://www.example.com | md5`
 ## Main implementation
 
 The main implementation of this function is made in the TestHTTP plugin from the main project.
+
+## Shared test URL
+
+Most of us were using md5 based scenario with Apple captive portal webpage. It will work until Apple change something (like in April 2017).
+
+To avoid this issue and offer a shared URL not requiring all of us to host a target file (even if it would be better in term of security), we added a static file with random content on the project repository.
+
+You can use two distinct URL to get it:
+* `https://raw.githubusercontent.com/ygini/Hello-IT/master/staticfiles/internet_test.txt` to get the last version
+* `https://raw.githubusercontent.com/ygini/Hello-IT/975ff834701153c3a4cdf91991a9860334645eb9/staticfiles/internet_test.txt` to get the original version
+
+Using the last version will give us the ability to change the content if somehow we discover a security issue related to this feature.
+
+Using the original version will make you safe if we do a mistake.
+
+Current md5 checksum for this content is `ccf41dc8262810b99142b5627d27c25e`.
