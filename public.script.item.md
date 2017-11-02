@@ -50,6 +50,7 @@ The main implementation of this function is made in the ScriptedItem plugin from
 When the plugin call the script set in settings, it call it with at least a verb allowing the script to know the execution context.
 
 | Verb | Scenario | 
+| ----- | ------- |
 | run | User clicked on the menu item |
 | periodic-run | Script started by Hello-IT cron system |
 | title | Hello-IT is asking for the title to display on the menu item (during a refresh of the UI for example) |
@@ -61,6 +62,7 @@ You simply write a new line to stdout matching this format: `hitp-command: Value
 ### Supported commands
 
 | Command | Supported value | Usage |
+| ----- | ------- | ------ |
 | hitp-title | Free form string | New title to show for the menu item |
 | hitp-state | `ok`, `warning`, `error`, `unavailable`, `none`| State to report for the menu item |
 | hitp-enabled | `YES`, `NO` | Enable or not the menu item (disabled ones will be visible but grayed out)
