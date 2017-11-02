@@ -7,7 +7,7 @@
 * [[Functions]]
 * [[Label translation]]
 * [[Logs]]
-* [[Support and custom request]]
+* [[Support and custom requests]]
 ### Public functions
 * [[public.open.application]]
 * [[public.open.resource]]
