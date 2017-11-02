@@ -11,9 +11,9 @@
 ### Public functions
 * [[public.open.application]]
 * [[public.open.resource]]
-* [[public.separator]]
 * [[public.submenu]]
 * [[public.test.http]]
+* [[public.separator]]
 * [[public.title]]
 * [[public.quit]]
 ### Dev & DevOps
