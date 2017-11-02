@@ -1,17 +1,18 @@
-### Information for all
+### General Informations
 * [[Introduction|Home]]
 * [[Application Description]]
-* [[Launching App]]
+* [[Hello-IT as an LaunchAgent]]
 * [[Preferences]]
 * [[Preferences subdomain]]
 * [[Functions]]
-* Public functions
- * [[public.open.application]]
- * [[public.open.resource]]
- * [[public.quit]]
- * [[public.script.item]]
- * [[public.separator]]
- * [[public.submenu]]
- * [[public.test.http]]
- * [[public.title]]
+### Public functions
+* [[public.open.application]]
+* [[public.open.resource]]
+* [[public.quit]]
+* [[public.separator]]
+* [[public.submenu]]
+* [[public.test.http]]
+* [[public.title]]
+### Dev & DevOps
 * [[Create your own functions|PluginCreation]]
+* [[public.script.item]]
