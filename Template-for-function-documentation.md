@@ -10,9 +10,9 @@
 
 The settings dictionary contain all informations you can set to use this function. Here is a description of each.
 
-| Key           | Type                                               | Description                     |
-| ------------- | -------------------------------------------------- | ------------------------------- |
-| title         | String or [[translated string|Label translation]]  | Item's title shown in the menu  |
+| Key           | Type                                                   | Description                     |
+| ------------- | ------------------------------------------------------ | ------------------------------- |
+| title         | String or translated string (see:[[Label translation]])| Item's title shown in the menu  |
 
 ## Sample settings
 
