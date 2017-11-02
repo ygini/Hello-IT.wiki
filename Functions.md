@@ -6,4 +6,4 @@ Each function, as explained in [[Application Description]] can be provided by cu
 
 But regardless of the plugin providing the function, public function will answer to the same contract.
 
-To learn which function is available and how to use it, please look at the *Public functions* section in the wiki menu.
+To learn which function is available and how to use it, please look at the **Public functions** section in the wiki menu.
