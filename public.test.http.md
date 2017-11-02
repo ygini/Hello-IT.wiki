@@ -20,7 +20,9 @@ The settings dictionary contain all informations you can set to use this functio
 
 | Mode           | Description                     |
 | ------------- | ------------------------------- |
-| md5 | make a md5 sum and compare it to `originalString` |
+| md5 | Make a md5 sum and compare it to `originalString` |
+| compare | Content must be exactly the same as `originalString` |
+| contain | Valid if `originalString` is found in the answer's body |
 
 The md5 hash can be created with `curl http://www.example.com | md5`
 
