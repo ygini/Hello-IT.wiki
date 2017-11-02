@@ -1,6 +1,6 @@
 ## Concept
 
-Main preferences are located in `com.github.ygini.Hello-IT` domain as already described in this [wiki][Preferences].
+Main preferences are located in `com.github.ygini.Hello-IT` domain as already described in this [[wiki| Preferences]].
 
 Additional subdomains can be added as desired by IT teams to fit their needs and must start with `com.github.ygini.Hello-IT.`.
 
