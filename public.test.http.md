@@ -47,12 +47,24 @@ Reported state for unmatching result or fail connection can be:
 ## Sample settings
 
 ```
-<key>title</key>
 <dict>
-	<key>en</key>
-	<string>Self-Service</string>
-	<key>fr</key>
-	<string>Libre-service</string>
+	<key>functionIdentifier</key>
+	<string>public.test.http</string>
+	<key>settings</key>
+	<dict>
+		<key>URL</key>
+		<string>https://raw.githubusercontent.com/ygini/Hello-IT/975ff834701153c3a4cdf91991a9860334645eb9/staticfiles/internet_test.txt</string>
+		<key>mode</key>
+		<string>md5</string>
+		<key>originalString</key>
+		<string>ccf41dc8262810b99142b5627d27c25e</string>
+		<key>ignoreSystemState</key>
+		<true/>
+		<key>repeat</key>
+		<integer>60</integer>
+		<key>title</key>
+		<string>Internet</string>
+	</dict>
 </dict>
 ```
 
