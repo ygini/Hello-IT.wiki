@@ -14,32 +14,32 @@ To specify the app to open, two scenarios are available, an app name and an opti
 | ------------- | ----------------------------------------------- | ------------------------------- |
 | title         | Translatable string (see: [[Label translation]])| Item's title shown in the menu  |
 | hideIfNotAvailable | Boolean| Set to true, the menu item will be hidden if the target app isn't available on the local system. Default is false. |
-| ------------- | ----------------------------------------------- | ------------------------------- |
 | app           | String | Name of the application on disk without .app (TextEdit for example) |
-| file          | String (optional) | Full path of a file you want to open with the application (~ supported) |
-| ------------- | ----------------------------------------------- | ------------------------------- |
+| file          | String (optional) | Full path of a file you want to open with the application (~ supported), to use with `app` |
 | appURL        | String | Absolute path for the target application |
-| args          | Array of string (optional) | Arguments to pass to the application |
+| args          | Array of string (optional) | Arguments to pass to the application, to use with `appURL` |
+
+You can only use `app` with `file` or `appURL` with `args`.
 
 ## Sample settings
 
 ```
-						<dict>
-							<key>functionIdentifier</key>
-							<string>public.open.application</string>
-							<key>settings</key>
-							<dict>
-								<key>app</key>
-								<string>Managed Software Center</string>
-								<key>title</key>
-								<dict>
-									<key>en</key>
-									<string>Managed Software Center</string>
-									<key>fr</key>
-									<string>Centre de gestion des logiciels</string>
-								</dict>
-							</dict>
-						</dict>
+<dict>
+	<key>functionIdentifier</key>
+	<string>public.open.application</string>
+	<key>settings</key>
+	<dict>
+		<key>app</key>
+		<string>Managed Software Center</string>
+		<key>title</key>
+		<dict>
+			<key>en</key>
+			<string>Managed Software Center</string>
+			<key>fr</key>
+			<string>Centre de gestion des logiciels</string>
+		</dict>
+	</dict>
+</dict>
 ```
 
 # More informations
