@@ -52,6 +52,8 @@ As for the custom image, reference to this script can be an absolute path, or ca
 
 The default icon shown in the status bar can be changed to match your corporate identity and cultural needs. Doing so, you need to provide a full set of icon matching all the requested states.
 
+The normal icon should be 18x18px at 72DPI and the retina icon should be 36x36 at 144DPI.
+
 Here is the list:
 * `statusbar.png`
 * `statusbar-error.png`
