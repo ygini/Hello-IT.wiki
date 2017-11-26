@@ -11,6 +11,7 @@ The settings dictionary contain all informations you can set to use this functio
 | Key           | Type                                            | Description                     |
 | ------------- | ----------------------------------------------- | ------------------------------- |
 | title         | Translatable string (see: [[Label translation]])| Item's title shown in the menu  |
+| optionalDisplay | Boolean | Will show the related item only if option key was pressed when Hello-IT menu was shown (supported in Hello-IT 1.4.0+) |
 | URL           | String | Target's URL to open |
 
 The URL scheme must be recognized by OS X and correctly associated with an application. You can test if your system support your URL correctly with Safari. Type your URL in the Safari URL field and it will try to open it. If Safari can't open it by itself it will open it via default application.
