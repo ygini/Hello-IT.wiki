@@ -6,7 +6,9 @@ This function adds a separator inside the menu.
 
 ## Settings
 
-No settings for this function.
+| Key           | Type                                            | Description                     |
+| ------------- | ----------------------------------------------- | ------------------------------- |
+| optionalDisplay | Boolean | Will show the related item only if option key was pressed when Hello-IT menu was shown (supported in Hello-IT 1.4.0+) |
 
 ## Sample settings
 
