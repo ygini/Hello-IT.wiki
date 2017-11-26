@@ -5,6 +5,7 @@
 * [[Preferences]]
 * [[Preferences subdomain]]
 * [[Functions]]
+* [[Security]]
 * [[Label translation]]
 * [[Logs]]
 * [[Support and custom requests]]
