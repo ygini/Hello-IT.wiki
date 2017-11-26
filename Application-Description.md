@@ -54,18 +54,26 @@ The default icon shown in the status bar can be changed to match your corporate 
 
 The normal icon should be 18x18px at 72DPI and the retina icon should be 36x36 at 144DPI.
 
-Here is the list:
-* `statusbar.png`
-* `statusbar-error.png`
-* `statusbar-ok.png`
-* `statusbar-unavailable.png`
-* `statusbar-warning.png`
+Once you've regular and retina icons available as png file, you need to combine them into a single tiff using the following command line:
+
+```tiffutil -cathidpicheck statusbar.png statusbar@2x.png -out statusbar.tiff```
+
+Here is the list of the version you need to create:
+* `statusbar.tiff`
+* `statusbar-error.tiff`
+* `statusbar-ok.tiff`
+* `statusbar-unavailable.tiff`
+* `statusbar-warning.tiff`
 
 And of course, the dark variant:
-* `statusbar-dark.png`
-* `statusbar-error-dark.png`
-* `statusbar-ok-dark.png`
-* `statusbar-unavailable-dark.png`
-* `statusbar-warning-dark.png`
+* `statusbar-dark.tiff`
+* `statusbar-error-dark.tiff`
+* `statusbar-ok-dark.tiff`
+* `statusbar-unavailable-dark.tiff`
+* `statusbar-warning-dark.tiff`
 
-For each file, be sure to include the regular version of the icon and the `@2x` one for retina display.
+Original variants for this icons can be found in `/Applications/Utilities/Hello IT.app/Contents/Resources`.
+
+Once you've your custom versions, you need to deploy them in `/Library/Application Support/com.github.ygini.hello-it/CustomStatusBarIcon`
+
+_Note: custom icon with tiff started to work properly with v1.4.0_
