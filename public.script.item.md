@@ -1,5 +1,7 @@
 # Function description
 
+_Note: this documentation is related to Hello-IT v1.4.0+, for older version please look at [[public.script.item pre 1.4.0]]_
+
 ## Goal
 
 This function allow you to use a script as main implementation. 
@@ -17,8 +19,7 @@ The settings dictionary contain all informations you can set to use this functio
 | path | String | Full path for the script to run |
 | repeat | Integer (optional) | Number of seconds between each periodic run, 0 mean no repeat mode, default is 0 |
 | options | Array of string (optional) | Array of string given as command line argument |
-| args | Dictionary (optional) | Set of information that will be encoded in base64 for the script |
-| network | Boolean (optional) | Specify that the script is network related and so, will be notified of any changes. The network state update will be sent to the script as a third argument when this settings is set to YES |
+| network | Boolean (optional) | Specify that the script is network related and so, will be notified of any changes. |
 
 You must have `script` OR `path` key, but not both.
 
@@ -35,11 +36,11 @@ You must have `script` OR `path` key, but not both.
 		<string>com.github.ygini.hello-it.hostname.sh</string>
 		<key>repeat</key>
 		<integer>60</integer>
-		<key>args</key>
-		<dict>
-			<key>format</key>
+		<key>options</key>
+		<array>
+			<string>-format</string>
 			<string>%C</string>
-		</dict>
+		</array>
 	</dict>
 </dict>
 ```
@@ -63,6 +64,7 @@ When the plugin call the script set in settings, it call it with at least a verb
 | run | User clicked on the menu item |
 | periodic-run | Script started by Hello-IT cron system |
 | title | Hello-IT is asking for the title to display on the menu item (during a refresh of the UI for example) |
+| network | Hello-IT has detected a network change (only when `network` settings is enabled) |
 
 Interaction with Hello-IT from the script are done via stdout. A whole set of `hitp-` prefixed command is available and described below.
 
@@ -109,33 +111,41 @@ To explicit the run of your script, here is some example:
 
 ```
 # options: -a 1 -v -S test
+
+
+# on menu load or reload:
+/path/to/your/script title -a 1 -v -S test
+# on click:
 /path/to/your/script run -a 1 -v -S test
 ```
-```
-# args: <dict>
-/path/to/your/script run base64_data
-```
-```
-# options: -a 1 -v -S test
-# args: <dict>
-# network: YES
-/path/to/your/script run -a 1 -v -S test base64_data
-```
+
 ```
 # options: -a 1 -v -S test
 # network: YES
-/path/to/your/script run -a 1 -v -S test 0_or_1
+
+
+# on menu load or reload:
+/path/to/your/script title -a 1 -v -S test
+# on click:
+/path/to/your/script run -a 1 -v -S test
+# on network change:
+/path/to/your/script network -a 1 -v -S test
 ```
-```
-# args: <dict>
-# network: YES
-/path/to/your/script run base64_data 0_or_1
-```
+
 ```
 # options: -a 1 -v -S test
-# args: <dict>
 # network: YES
-/path/to/your/script run -a 1 -v -S test base64_data 0_or_1
+# repeat: 60
+
+
+# on menu load or reload:
+/path/to/your/script title -a 1 -v -S test
+# on click:
+/path/to/your/script run -a 1 -v -S test
+# on network change:
+/path/to/your/script network -a 1 -v -S test
+# every 60 seconds:
+/path/to/your/script run-periodic -a 1 -v -S test
 ```
 
 ## Script with Hello-IT bash lib
@@ -150,11 +160,16 @@ To simplify the use for IT purpose a shared lib is built-in Hello IT since v1.2.
 #!/bin/bash
 
 ### The following line load the Hello IT bash script lib
-. "$HELLO_IT_SCRIPT_FOLDER/com.github.ygini.hello-it.scriptlib.sh"
+. "$HELLO_IT_SCRIPT_SH_LIBRARY/com.github.ygini.hello-it.scriptlib.sh"
 
 ### This function is called when the user click on your item
 function onClickAction {
     
+}
+
+### This function is called when Hello-IT detect a network change
+function onNetworkAction {
+
 }
 
 ### This function is called when you've set Hello IT to run your script on a regular basis
@@ -174,15 +189,18 @@ main $@
 exit 0
 ```
 
-### About args and options
+### Environmental variables
 
-When using the Hello IT bash lib, you can access to your script settings in different ways.
+Some additional informations are sent via environmental variables.
 
-The global network state info is available via the ```$HELLO_IT_NETWORK_STATE``` variable.
+| Variable | Value |
+| ----- | ------- |
+| `HELLO_IT_SCRIPT_FOLDER` | Path to the custom script folder `/Library/Application Support/com.github.ygini.hello-it/CustomScripts` |
+| `HELLO_IT_SCRIPT_SH_LIBRARY` | Path to the bash folder library (To use that way: `. "$HELLO_IT_SCRIPT_SH_LIBRARY/com.github.ygini.hello-it.scriptlib.sh"`) |
+| `HELLO_IT_OPTIONS_AVAILABLE` | A `yes` or `no` value to tell of options has been set |
+| `HELLO_IT_OPTIONS` | Access to the original options string as a variable (usable only when `HELLO_IT_OPTIONS_AVAILABLE` is set to `yes`) |
 
-```args``` info are stored in a plist file path is stored in ```$HELLO_IT_PLIST_PATH```.
-
-```options``` array is accessible via ```$@``` variable inside ```setTitleAction```, ```fromCronAction```, ```onClickAction```.
+```options``` array is accessible via ```$@``` variable inside ```setTitleAction```, ```fromCronAction```, ```onClickAction```, ```onNetworkAction```.
 
 ### All action doing the same
 
@@ -191,13 +209,17 @@ If for all actions you want to do the same things, the following implementation 
 ```
 #!/bin/bash
 
-. "$HELLO_IT_SCRIPT_FOLDER/com.github.ygini.hello-it.scriptlib.sh"
+. "$HELLO_IT_SCRIPT_SH_LIBRARY/com.github.ygini.hello-it.scriptlib.sh"
 
 function sharedImplementation {	
 
 }
 
 function onClickAction {
+    sharedImplementation $@
+}
+
+function onNetworkAction {
     sharedImplementation $@
 }
 
@@ -214,7 +236,7 @@ main $@
 exit 0
 ```
 
-Don't forget that ```setTitleAction``` is called when Hello IT start (so at login time).
+Don't forget that ```setTitleAction``` is called when Hello IT load or reload (so at login time or when the MDM change Hello IT settings).
 
 ### Interact with Hello IT
 
