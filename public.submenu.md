@@ -15,6 +15,7 @@ The settings dictionary contain all informations you can set to use this functio
 | Key           | Type                                            | Description                     |
 | ------------- | ----------------------------------------------- | ------------------------------- |
 | title         | Translatable string (see: [[Label translation]])| Item's title shown in the menu  |
+| optionalDisplay | Boolean | Will show the related item only if option key was pressed when Hello-IT menu was shown (supported in Hello-IT 1.4.0+) |
 | stateSortScenario | Integer (optional) | Set the priority of OK over unavailable during state summarisation: 0, unavailable win, or 1, OK win. Default is 0 |
 | content | Array of dict | Each dictionary nested in the array will represent function to load in the submenu |
 
