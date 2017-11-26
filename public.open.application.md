@@ -13,6 +13,7 @@ To specify the app to open, two scenarios are available, an app name and an opti
 | Key           | Type                                            | Description                     |
 | ------------- | ----------------------------------------------- | ------------------------------- |
 | title         | Translatable string (see: [[Label translation]])| Item's title shown in the menu  |
+| optionalDisplay | Boolean | Will show the related item only if option key was pressed when Hello-IT menu was shown (supported in Hello-IT 1.4.0+) |
 | hideIfNotAvailable | Boolean| Set to true, the menu item will be hidden if the target app isn't available on the local system. Default is false. |
 | app           | String | Name of the application on disk without .app (TextEdit for example) |
 | file          | String (optional) | Full path of a file you want to open with the application (~ supported), to use with `app` |
