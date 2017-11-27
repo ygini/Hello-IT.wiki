@@ -8,6 +8,8 @@ The main goal is to allow you to test some new content for Hello-IT and still ha
 
 # Usage
 
+**As of HelloIT 1.4, you must specify `allowSubdomains` in your root preferences for sub-domains to work.**
+
 Subdomains are sorted in the alphabetical order and loaded at the top of the main Hello IT menu.
 
 You can name the subdomain whatever you want. Here is some example:
