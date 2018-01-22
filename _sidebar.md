@@ -10,6 +10,7 @@
 * [[Logs]]
 * [[Support and custom requests]]
 ### Public functions
+* [[public.ad.pass]]
 * [[public.open.application]]
 * [[public.open.resource]]
 * [[public.submenu]]
