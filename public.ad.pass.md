@@ -29,7 +29,7 @@ To specify the app to open, two scenarios are available, an app name and an opti
 ```
 <dict>
 	<key>functionIdentifier</key>
-	<string> public.ad.pass </string>
+	<string>public.ad.pass</string>
 	<key>settings</key>
 	<dict>
 		<key>alertXDaysBefore</key>
