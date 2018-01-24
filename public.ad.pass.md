@@ -13,6 +13,7 @@ To specify the app to open, two scenarios are available, an app name and an opti
 | Key           | Type                                            | Description                     |
 | ------------- | ----------------------------------------------- | ------------------------------- |
 | alertXDaysBefore | Integer | Number of days before the expiration to display the alert, default value is 15 |
+| repeat | Integer | Seconds between each check |
 | willExpireFormat | String | Item title with %l representing the number of days before password expiration (like "🔐 📆 %ld") |
 | optionalDisplay | Boolean | Will show the related item only if option key was pressed when Hello-IT menu was shown (supported in Hello-IT 1.4.0+) |
 | tooltip | String | message to show when the mouse is over the item |
@@ -34,6 +35,8 @@ To specify the app to open, two scenarios are available, an app name and an opti
 	<dict>
 		<key>alertXDaysBefore</key>
 		<integer>60</integer>
+		<key>repeat</key>
+		<integer>3600</integer>
 	</dict>
 </dict>
 ```
@@ -43,4 +46,3 @@ To specify the app to open, two scenarios are available, an app name and an opti
 ## Main implementation
 
 The main implementation of this function is made in the ADPAss plugin from the main project.
-
