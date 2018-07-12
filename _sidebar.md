@@ -7,6 +7,7 @@
 * [[Functions]]
 * [[Security]]
 * [[Label translation]]
+* [[Images]]
 * [[Logs]]
 * [[Support and custom requests]]
 ### Public functions
