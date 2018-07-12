@@ -6,7 +6,7 @@ To use this feature, two options are available.
 
 The recommended option is to use the `imageBaseName` into the `settings` dictionary provided to the function. The value of this option will be the name (minus the extension) of a PNG file located in `/Library/Application Support/com.github.ygini.hello-it/CustomImageForItem`.
 
-Using this option, you can also provide a `-dark` variante to provide a different image when the user is in dark mode.
+Using this option, you can also provide a `-dark` variant to provide a different image when the user is in dark mode.
 
 To make it clear, if `imageBaseName` is set to `myImage`, Hello-IT will use `/Library/Application Support/com.github.ygini.hello-it/CustomImageForItem/myImage.png` or `/Library/Application Support/com.github.ygini.hello-it/CustomImageForItem/myImage-dark.png`.
 
