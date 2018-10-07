@@ -8,13 +8,13 @@ This function is used to display the delay in days before the Active Directory p
 
 The settings dictionary contain all informations you can set to use this function. Here is a description of each.
 
-To specify the app to open, two scenarios are available, an app name and an optional file path to open with OR an app path with custom args.
 
 | Key           | Type                                            | Description                     |
 | ------------- | ----------------------------------------------- | ------------------------------- |
 | alertXDaysBefore | Integer | Number of days before the expiration to display the alert, default value is 15 |
 | repeat | Integer | Seconds between each check |
 | willExpireFormat | String | Item title with %l representing the number of days before password expiration (like "🔐 %l 📆") |
+| neverExpireInfo | String | Message used to inform the user for a password with no expiration date |
 | optionalDisplay | Boolean | Will show the related item only if option key was pressed when Hello-IT menu was shown (supported in Hello-IT 1.4.0+) |
 | tooltip | String | message to show when the mouse is over the item |
 | offlineTooltip | String | message to show when the mouse is over the item and the AD isn't reachable |
