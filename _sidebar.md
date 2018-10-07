@@ -14,6 +14,7 @@
 * [[public.ad.pass]]
 * [[public.open.application]]
 * [[public.open.resource]]
+* [[public.cachethq.component]]
 * [[public.submenu]]
 * [[public.test.http]]
 * [[public.separator]]
