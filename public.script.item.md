@@ -64,8 +64,9 @@ When the plugin call the script set in settings, it call it with at least a verb
 | ----- | ------- |
 | run | User clicked on the menu item |
 | periodic-run | Script started by Hello-IT cron system |
-| title | Hello-IT is asking for the title to display on the menu item (during a refresh of the UI for example) |
 | network | Hello-IT has detected a network change (only when `network` settings is enabled) |
+| notification | The user clicked on your notification |
+| title | Hello-IT is asking for the title to display on the menu item (during a refresh of the UI for example) |
 
 Interaction with Hello-IT from the script are done via stdout. A whole set of `hitp-` prefixed command is available and described below.
 
@@ -80,6 +81,7 @@ You simply write a new line to stdout matching this format: `hitp-command: Value
 | hitp-enabled | `YES`, `NO` | Enable or not the menu item (disabled ones will be visible but grayed out)
 | hitp-hidden | `YES`, `NO` | Hide or not the menu item |
 | hitp-tooltip | Free form string | Update the tooltip for the menu item |
+| hitp-notification | Free form string | Message to display as a system notification |
 
 In addition to this list of command, you can also send logs to the system via Hello-IT. This will simplify the collection of logs by a common source in `Console.app`.
 
@@ -178,6 +180,11 @@ function fromCronAction {
     
 }
 
+### This function is called when the user click on your notification
+function fromNotificationAction {
+    
+}
+
 ### This function is called when Hello IT need to know the title to display
 ### Use it to provide dynamic title at load.
 function setTitleAction {
@@ -257,6 +264,8 @@ The Hello IT bash lib provide custom function to interact with Hello IT
 ```setHidden``` hide or not the item (first arg must be YES or NO)
 
 ```updateTooltip``` update item tooltip with first argument (don't forget quotes)
+
+```sendNotification``` send a notification message with first argument (don't forget quotes)
 
 ### Logs
 
