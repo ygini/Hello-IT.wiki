@@ -7,6 +7,7 @@
 * [[Functions]]
 * [[Security]]
 * [[Label translation]]
+* [[Notifications on state change]]
 * [[Images]]
 * [[Logs]]
 * [[Support and custom requests]]
