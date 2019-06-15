@@ -1,0 +1,7 @@
+Hello IT does not collect any kind of statistics once installed, the only usage indicator we have is [the number of download per release on Github](http://www.somsubhra.com/github-release-stats/?username=ygini&repository=Hello-IT) and we are roughly at 5000 per release over the time.
+
+To give us an idea of actual usage, you can edit this page and add some info about your usage of Hello IT. You can name your company if you want or just stay anonymous and share the number of endpoints where you deployed Hello IT.
+
+| Company Designation | Fleet size | Usage |
+| --- | --- | --- |
+| Abelionni | ~1000 | MSP providing self service capabilities to SMB relying on our services |
