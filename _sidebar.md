@@ -11,6 +11,7 @@
 * [[Images]]
 * [[Logs]]
 * [[Support and custom requests]]
+* [[Tell it if you use it!]]
 ### Public functions
 * [[public.ad.pass]]
 * [[public.open.application]]
