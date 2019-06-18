@@ -5,3 +5,4 @@ To give us an idea of actual usage, you can edit this page and add some info abo
 | Company Designation | Fleet size | Usage |
 | --- | --- | --- |
 | Abelionni | ~1000 | MSP providing self service capabilities to SMB relying on our services |
+| Pearlfisher | ~150 | SMB using Hello-IT as a branded menu bar to provide useful shortcuts and functions |
