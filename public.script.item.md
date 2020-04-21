@@ -81,7 +81,7 @@ You simply write a new line to stdout matching this format: `hitp-command: Value
 | hitp-enabled | `YES`, `NO` | Enable or not the menu item (disabled ones will be visible but grayed out)
 | hitp-hidden | `YES`, `NO` | Hide or not the menu item |
 | hitp-tooltip | Free form string | Update the tooltip for the menu item |
-| hitp-notification | Free form string | Message to display as a system notification |
+| hitp-notification | Free form string | Message to display as a system notification (starting 1.4.3) |
 
 In addition to this list of command, you can also send logs to the system via Hello-IT. This will simplify the collection of logs by a common source in `Console.app`.
 
