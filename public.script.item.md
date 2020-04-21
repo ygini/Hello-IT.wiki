@@ -210,6 +210,12 @@ Some additional informations are sent via environmental variables.
 
 ```options``` array is accessible via ```$@``` variable inside ```setTitleAction```, ```fromCronAction```, ```onClickAction```, ```onNetworkAction```.
 
+To test your script you may need to fill some of those variables:
+
+```HELLO_IT_SCRIPT_SH_LIBRARY="/Applications/Utilities/Hello IT.app/Contents/PlugIns/ScriptedItem.hitp/Contents/Resources/scriptLibraries/bash" bash /Users/ygi/Desktop/test.sh  run```
+
+
+
 ### All action doing the same
 
 If for all actions you want to do the same things, the following implementation is recommended:
