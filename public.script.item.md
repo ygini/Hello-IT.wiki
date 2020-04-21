@@ -1,6 +1,6 @@
 # Function description
 
-_Note: this documentation is related to Hello-IT v1.4.0+, for older version please look at [[public.script.item pre 1.4.0]]_
+_Introduced in Hello-IT v1.4.0_
 
 ## Goal
 
