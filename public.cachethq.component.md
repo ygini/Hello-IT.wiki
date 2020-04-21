@@ -1,4 +1,5 @@
 # Function description
+_Introduced in Hello IT 1.4.1_
 
 ## Goal
 
