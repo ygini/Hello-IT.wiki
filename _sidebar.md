@@ -17,6 +17,7 @@
 * [[public.open.application]]
 * [[public.open.resource]]
 * [[public.cachethq.component]]
+* [[public.command]]
 * [[public.submenu]]
 * [[public.test.http]]
 * [[public.separator]]
