@@ -1,5 +1,5 @@
 # Function description
-
+_Introduced in Hello IT 1.3_
 ## Goal
 
 This function is used to display the delay in days before the Active Directory password informations. It will also display a notification to push the user to change the password when needed. This feature come as a complement to the loginwindow built-in feature allowing the password alert to be seen by the user even if the session stay open all the time.
