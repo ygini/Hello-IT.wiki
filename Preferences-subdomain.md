@@ -1,3 +1,4 @@
+_Introduced in Hello IT 1.2.9_
 # Concept
 
 Main preferences are located in `com.github.ygini.Hello-IT` domain as already described in this [[wiki| Preferences]].
