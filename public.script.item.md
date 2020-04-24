@@ -82,6 +82,7 @@ You simply write a new line to stdout matching this format: `hitp-command: Value
 | hitp-hidden | `YES`, `NO` | Hide or not the menu item |
 | hitp-tooltip | Free form string | Update the tooltip for the menu item |
 | hitp-notification | Free form string | Message to display as a system notification (starting 1.4.3) |
+| hitp-open | URL string | A valid RFCs 2396, 1738 and 1808 URL to open (starting 1.5.0) |
 
 In addition to this list of command, you can also send logs to the system via Hello-IT. This will simplify the collection of logs by a common source in `Console.app`.
 
