@@ -1,5 +1,5 @@
 # Function description
-_Introduced in Hello IT 1.5_
+_Introduced in Hello IT 1.5.0_
 ## Goal
 
 This function is used to run a simple UNIX command with arguments when the user click on the menu item.
