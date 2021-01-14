@@ -4,4 +4,6 @@ Logs are provided via the `asl_log` API provided by macOS and so will be accessi
 
 As an example, you could use `sudo log stream --level debug --predicate 'processImagePath ENDSWITH "Hello IT"'` to stream all events in real time.
 
+And to get past event, use `sudo log show --predicate 'processImagePath ENDSWITH "Hello IT"'`.
+
 When using the Console app, be sure to display the library column and in the action menu, select info and debug messages.
