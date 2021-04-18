@@ -21,7 +21,7 @@ The settings dictionary contain all informations you can set to use this functio
 ```
 <dict>
 	<key>functionIdentifier</key>
-	<string> public.cachethq.component </string>
+	<string> public.cachethq.component</string>
 	<key>settings</key>
 	<dict>
 		<key>baseURL</key>
