@@ -13,6 +13,7 @@ The settings dictionary contain all informations you can set to use this functio
 | Key           | Type                                            | Description                     |
 | ------------- | ----------------------------------------------- | ------------------------------- |
 | title         | Translatable string (see: [[Label translation]])| Item's title shown in the menu  |
+| computedTitle         | Name of the script in `Application Support` `CustomScripts` folder| First line on stdout will be the title |
 | optionalDisplay | Boolean | Will show the related item only if option key was pressed when Hello-IT menu was shown (supported in Hello-IT 1.4.0+) |
 | programArguments | Array of String | Command to run with arguments |
 
