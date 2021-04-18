@@ -185,4 +185,6 @@ For the standard Open Source version, you must use [[public.submenu]] as initial
 
 The key `settings.title` of the outer dictionary (here set to `Custom Menu Title`) will be the title displayed in the menu bar. To use the image option (default one or custom as described in [[Application Description]]), just remove this value and key to let only the `settings.content` one.
 
+The displayed name in the menu bar can also be dynamic starting v1.6.0. To use this feature you need both `settings.title` and `settings.computedTitle` to be set. Having `settings.title` will enabled the text mode for Hello IT and set the default content until the script named in `settings.computedTitle` and stored in `/Library/Application Support/com.github.ygini.hello-it/CustomScripts` will return something (only the first line will be used).
+
 This is here the only specific information related to the initial menu. Everything else will act as a standard submenu and so, you will find all informations reading the [[public.submenu]] documentation.
