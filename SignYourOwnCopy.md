@@ -8,7 +8,7 @@ Then you need to generate an app password for your Apple ID that will be used fo
 
 Once you get your app password, save it in your keychain with the name `altool-credentials` using the proper ID as account name.
 
-Then to clone the Hello IT repository and generate the package, execute the following commands:
+Then to clone the Hello IT repository and generate the package, execute the following commands and be sure to update environment variables according to your needs:
 
 ```
 git clone git@github.com:ygini/Hello-IT.git
