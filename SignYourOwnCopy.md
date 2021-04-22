@@ -16,4 +16,12 @@ cd Hello-IT
 NOTARIZATION_CUSTOM_DEVELOPER_ID_LOGIN="contact@abelionni.com" CUSTOM_DEVELOPER_ID_INSTALLER="Developer ID Installer: Abelionni (QGS2L9578J)" CUSTOM_DEVELOPER_ID_APP="Developer ID Application: Abelionni (QGS2L9578J)" ./package/BuildAndPackage.command
 ```
 
+If you already have a altool saved credentials under a different name, you can use the `NOTARIZATION_DEFAULT_DEVELOPER_ID_PASSWORD` variable to specify it:
+
+```
+git clone git@github.com:ygini/Hello-IT.git
+cd Hello-IT
+NOTARIZATION_CUSTOM_DEVELOPER_ID_LOGIN="contact@abelionni.com" NOTARIZATION_DEFAULT_DEVELOPER_ID_PASSWORD="@keychain:altool-abelionni-credentials" CUSTOM_DEVELOPER_ID_INSTALLER="Developer ID Installer: Abelionni (QGS2L9578J)" CUSTOM_DEVELOPER_ID_APP="Developer ID Application: Abelionni (QGS2L9578J)" ./package/BuildAndPackage.command
+```
+
 Your builds and packages will be available in `package/build`
