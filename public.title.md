@@ -17,12 +17,17 @@ The settings dictionary contain all informations you can set to use this functio
 ## Sample settings
 
 ```
-<key>title</key>
 <dict>
+  <key>functionIdentifier</key>
+  <string>public.title</string>
+  <key>settings</key>
+  <key>title</key>
+    <dict>
 	<key>en</key>
 	<string>Self-Service</string>
 	<key>fr</key>
 	<string>Libre-service</string>
+    </dict>
 </dict>
 ```
 
