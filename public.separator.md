@@ -15,7 +15,12 @@ This function adds a separator inside the menu.
 ```
 <dict>
   <key>functionIdentifier</key>
-  <string>public.separator</string>
+  <string>public.title</string>
+  <key>settings</key>
+  <dict>
+    <key>functionIdentifier</key>
+    <string>public.separator</string>
+  </dict>
 </dict>
 ```
 
