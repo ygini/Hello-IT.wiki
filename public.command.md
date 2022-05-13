@@ -29,7 +29,7 @@ The first item of in array of string provided in `programArguments` must be the 
 	<dict>
 		<key>title</key>
 		<string>Sample Command</string>
-		<key>programArguments</key>
+		<key>ProgramArguments</key>
 		<array>
 			<string>/usr/bin/say</string>
 			<string>-v</string>
