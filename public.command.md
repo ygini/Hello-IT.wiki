@@ -15,7 +15,7 @@ The settings dictionary contain all informations you can set to use this functio
 | title         | Translatable string (see: [[Label translation]])| Item's title shown in the menu  |
 | computedTitle         | Name of the script in `Application Support` `CustomScripts` folder| First line on stdout will be the title |
 | optionalDisplay | Boolean | Will show the related item only if option key was pressed when Hello-IT menu was shown (supported in Hello-IT 1.4.0+) |
-| programArguments | Array of String | Command to run with arguments |
+| ProgramArguments | Array of String | Command to run with arguments |
 
 The first item of in array of string provided in `programArguments` must be the full path to the command or the script to run.
 
