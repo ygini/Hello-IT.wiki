@@ -14,6 +14,8 @@ The settings dictionary contain all informations you can set to use this functio
 | computedTitle         | Name of the script in `Application Support` `CustomScripts` folder| First line on stdout will be the title |
 | optionalDisplay | Boolean | Will show the related item only if option key was pressed when Hello-IT menu was shown (supported in Hello-IT 1.4.0+) |
 | URL           | String | Target's URL to open |
+| hideIfNotAvailable | Boolean | For `file://` URL scheme only, menu item will be hidden if the resource does not exist (supported in Hello-IT 1.7.0+) |
+
 
 The URL scheme must be recognized by OS X and correctly associated with an application. You can test if your system support your URL correctly with Safari. Type your URL in the Safari URL field and it will try to open it. If Safari can't open it by itself it will open it via default application.
 
