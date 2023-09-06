@@ -18,7 +18,7 @@ The settings dictionary contain all informations you can set to use this functio
 | optionalDisplay | Boolean | Will show the related item only if option key was pressed when Hello-IT menu was shown (supported in Hello-IT 1.4.0+) |
 | script | String | Name of the script (extension included) located in `/Library/Application Support/com.github.ygini.hello-it/CustomScripts` |
 | path | String | Full path for the script to run |
-| repeat | Integer (optional) | Number of seconds between each periodic run, 0 mean no repeat mode, default is 0 |
+| repeat | Integer (optional) | Number of seconds between each periodic run, 0 mean no repeat mode, default is 60 |
 | options | Array of string (optional) | Array of string given as command line argument |
 | network | Boolean (optional) | Specify that the script is network related and so, will be notified of any changes. |
 
